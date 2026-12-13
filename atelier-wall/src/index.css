@@ -1,0 +1,689 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+
+/* Self-hosted local fonts — zero external font requests */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/inter-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('./assets/fonts/inter-latin-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./assets/fonts/inter-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./assets/fonts/inter-latin-700-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('./assets/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./assets/fonts/jetbrains-mono-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./assets/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2');
+}
+
+@theme {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb, #27272a) transparent;
+  }
+  
+  html, body, #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background-color: var(--ui-surface, #09090b);
+    color: var(--ui-text-primary, #e4e4e7);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    user-select: none;
+  }
+
+  code, kbd, samp, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--ui-accent, #3b82f6);
+    outline-offset: 1px;
+  }
+}
+
+/* React Flow canvas customization - Architectural drafting feel */
+.react-flow,
+.react-flow__pane,
+.react-flow__background {
+  background-color: transparent !important;
+}
+
+:root {
+  /* High-contrast custom Grab & Grabbing hand cursors (prevents Windows white-on-white washout) */
+  --cursor-grab: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M8.5 11.5 V5.8 A1.1 1.1 0 0 1 10.7 5.8 V10.5 V4.4 A1.1 1.1 0 0 1 12.9 4.4 V10.5 V5.4 A1.1 1.1 0 0 1 15.1 5.4 V10.8 V7.2 A1.05 1.05 0 0 1 17.2 7.2 V14.2 C17.2 17.7 15.2 20.2 12.0 20.2 H10.2 C8.2 20.2 6.8 19.2 5.7 17.6 L3.9 14.9 A1.15 1.15 0 0 1 5.7 13.4 L8.5 15.2 Z' fill='%2309090b' stroke='%2309090b' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M8.5 11.5 V5.8 A1.1 1.1 0 0 1 10.7 5.8 V10.5 V4.4 A1.1 1.1 0 0 1 12.9 4.4 V10.5 V5.4 A1.1 1.1 0 0 1 15.1 5.4 V10.8 V7.2 A1.05 1.05 0 0 1 17.2 7.2 V14.2 C17.2 17.7 15.2 20.2 12.0 20.2 H10.2 C8.2 20.2 6.8 19.2 5.7 17.6 L3.9 14.9 A1.15 1.15 0 0 1 5.7 13.4 L8.5 15.2 Z' fill='%23ffffff'/%3E%3Cpath d='M10.7 7.6 V10.9 M12.9 7.3 V10.9 M15.1 8.4 V11.0' stroke='%2309090b' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E") 12 12, grab;
+  --cursor-grabbing: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M7.4 13.0 V9.4 A1.1 1.1 0 0 1 9.6 9.4 V11.2 V8.6 A1.1 1.1 0 0 1 11.8 8.6 V11.0 V8.8 A1.1 1.1 0 0 1 14.0 8.8 V11.2 V9.8 A1.05 1.05 0 0 1 16.1 9.8 V14.6 C16.1 17.6 14.4 19.6 11.7 19.6 H10.0 C8.0 19.6 6.7 18.7 5.7 17.2 L4.4 15.1 A1.1 1.1 0 0 1 6.2 13.7 L7.4 14.6 Z' fill='%2309090b' stroke='%2309090b' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M7.4 13.0 V9.4 A1.1 1.1 0 0 1 9.6 9.4 V11.2 V8.6 A1.1 1.1 0 0 1 11.8 8.6 V11.0 V8.8 A1.1 1.1 0 0 1 14.0 8.8 V11.2 V9.8 A1.05 1.05 0 0 1 16.1 9.8 V14.6 C16.1 17.6 14.4 19.6 11.7 19.6 H10.0 C8.0 19.6 6.7 18.7 5.7 17.2 L4.4 15.1 A1.1 1.1 0 0 1 6.2 13.7 L7.4 14.6 Z' fill='%23ffffff'/%3E%3Cpath d='M9.6 9.8 V12.0 M11.8 9.6 V12.0 M14.0 10.0 V12.0' stroke='%2309090b' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E") 12 12, grabbing;
+}
+
+.light-surface-mode {
+  --cursor-grab: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M8.5 11.5 V5.8 A1.1 1.1 0 0 1 10.7 5.8 V10.5 V4.4 A1.1 1.1 0 0 1 12.9 4.4 V10.5 V5.4 A1.1 1.1 0 0 1 15.1 5.4 V10.8 V7.2 A1.05 1.05 0 0 1 17.2 7.2 V14.2 C17.2 17.7 15.2 20.2 12.0 20.2 H10.2 C8.2 20.2 6.8 19.2 5.7 17.6 L3.9 14.9 A1.15 1.15 0 0 1 5.7 13.4 L8.5 15.2 Z' fill='%23ffffff' stroke='%23ffffff' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M8.5 11.5 V5.8 A1.1 1.1 0 0 1 10.7 5.8 V10.5 V4.4 A1.1 1.1 0 0 1 12.9 4.4 V10.5 V5.4 A1.1 1.1 0 0 1 15.1 5.4 V10.8 V7.2 A1.05 1.05 0 0 1 17.2 7.2 V14.2 C17.2 17.7 15.2 20.2 12.0 20.2 H10.2 C8.2 20.2 6.8 19.2 5.7 17.6 L3.9 14.9 A1.15 1.15 0 0 1 5.7 13.4 L8.5 15.2 Z' fill='%2318181b'/%3E%3Cpath d='M10.7 7.6 V10.9 M12.9 7.3 V10.9 M15.1 8.4 V11.0' stroke='%23ffffff' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E") 12 12, grab;
+  --cursor-grabbing: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M7.4 13.0 V9.4 A1.1 1.1 0 0 1 9.6 9.4 V11.2 V8.6 A1.1 1.1 0 0 1 11.8 8.6 V11.0 V8.8 A1.1 1.1 0 0 1 14.0 8.8 V11.2 V9.8 A1.05 1.05 0 0 1 16.1 9.8 V14.6 C16.1 17.6 14.4 19.6 11.7 19.6 H10.0 C8.0 19.6 6.7 18.7 5.7 17.2 L4.4 15.1 A1.1 1.1 0 0 1 6.2 13.7 L7.4 14.6 Z' fill='%23ffffff' stroke='%23ffffff' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M7.4 13.0 V9.4 A1.1 1.1 0 0 1 9.6 9.4 V11.2 V8.6 A1.1 1.1 0 0 1 11.8 8.6 V11.0 V8.8 A1.1 1.1 0 0 1 14.0 8.8 V11.2 V9.8 A1.05 1.05 0 0 1 16.1 9.8 V14.6 C16.1 17.6 14.4 19.6 11.7 19.6 H10.0 C8.0 19.6 6.7 18.7 5.7 17.2 L4.4 15.1 A1.1 1.1 0 0 1 6.2 13.7 L7.4 14.6 Z' fill='%2318181b'/%3E%3Cpath d='M9.6 9.8 V12.0 M11.8 9.6 V12.0 M14.0 10.0 V12.0' stroke='%23ffffff' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E") 12 12, grabbing;
+}
+
+.react-flow__pane,
+.react-flow__pane.draggable:not(.selection)::before,
+.react-flow__node.draggable,
+.react-flow__nodesselection-rect,
+.cursor-grab {
+  cursor: var(--cursor-grab, grab);
+}
+
+.react-flow__pane:active,
+.react-flow__pane.dragging::before,
+.react-flow__node.draggable.dragging,
+.cursor-grabbing,
+.active\:cursor-grabbing:active {
+  cursor: var(--cursor-grabbing, grabbing);
+}
+
+.handwriting-placement-active .react-flow__pane,
+.handwriting-placement-active .react-flow__pane::before {
+  cursor: text !important;
+}
+
+/* Precision controls */
+.react-flow__controls {
+  border-radius: 8px !important;
+  border: 1px solid var(--ui-chrome-border, #27272a) !important;
+  box-shadow: var(--ui-shadow-chrome, 0 4px 20px rgba(0, 0, 0, 0.4)) !important;
+  overflow: hidden !important;
+  background: var(--ui-chrome-bg, #121215) !important;
+}
+
+.react-flow__controls button {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--ui-divider, #27272a) !important;
+  color: var(--ui-text-muted, #a1a1aa) !important;
+  transition: all 0.15s ease !important;
+  width: 28px !important;
+  height: 28px !important;
+}
+
+.react-flow__controls button:last-child {
+  border-bottom: none !important;
+}
+
+.react-flow__controls button:hover {
+  background: var(--ui-chrome-hover, #1e1e24) !important;
+  color: var(--ui-text-primary, #fafafa) !important;
+}
+
+.react-flow__controls button svg {
+  fill: currentColor !important;
+  max-width: 13px !important;
+  max-height: 13px !important;
+}
+
+/* Connection line */
+.react-flow__connection-path {
+  stroke: var(--edge-default-stroke, #71717a) !important;
+  stroke-width: 1.5 !important;
+  stroke-dasharray: 4 4 !important;
+}
+
+/* Keep React Flow attribution unobtrusive in bottom-left away from ViewportControls */
+.react-flow__attribution {
+  left: 22px !important;
+  right: auto !important;
+  bottom: 4px !important;
+  background: transparent !important;
+  color: var(--attribution-color, rgba(228, 228, 231, 0.5)) !important;
+  font-size: 9px !important;
+  opacity: 0.72 !important;
+}
+.react-flow__attribution a {
+  color: inherit !important;
+}
+.react-flow__attribution:hover {
+  opacity: 1 !important;
+}
+
+/* Architectural Multi-Selection Lasso Box (Crisp & high-contrast across all light & dark surfaces) */
+.react-flow__selection {
+  background: var(--ui-accent-soft, rgba(59, 130, 246, 0.08)) !important;
+  border: 1.5px dashed var(--ui-accent, #3b82f6) !important;
+  border-radius: 4px !important;
+}
+
+.react-flow__nodesselection-rect {
+  border: 1.5px dashed var(--ui-accent, #3b82f6) !important;
+  background: var(--ui-accent-soft, rgba(59, 130, 246, 0.04)) !important;
+  border-radius: 4px !important;
+}
+
+/* Adaptive Liquid Glass Surface Utilities (Pure Neutral Monochrome — Zero Gradients) */
+.ui-chrome {
+  background-color: var(--glass-bg, var(--ui-chrome-bg, rgba(16, 16, 19, 0.72)));
+  border-color: var(--glass-border, var(--ui-chrome-border, rgba(255, 255, 255, 0.14)));
+  color: var(--ui-text-primary, #f4f4f5);
+  box-shadow: var(--glass-shadow, var(--ui-shadow-chrome));
+  -webkit-backdrop-filter: var(--glass-backdrop, blur(18px));
+  backdrop-filter: var(--glass-backdrop, blur(18px));
+  transition:
+    background-color var(--duration-normal) var(--ease-expo-out),
+    border-color var(--duration-fast) var(--ease-smooth),
+    box-shadow var(--duration-normal) var(--ease-expo-out),
+    border-radius var(--duration-normal) var(--ease-expo-out),
+    backdrop-filter var(--duration-normal) var(--ease-smooth);
+}
+
+.ui-chrome:hover {
+  border-color: var(--glass-border-hover, var(--ui-chrome-border-strong, rgba(255, 255, 255, 0.24)));
+  box-shadow: var(--glass-shadow-hover, var(--ui-shadow-chrome));
+}
+
+.ui-elevated {
+  background-color: var(--glass-elevated-bg, var(--ui-chrome-elevated, rgba(20, 20, 23, 0.84)));
+  border-color: var(--glass-border, var(--ui-chrome-border-strong, rgba(255, 255, 255, 0.18)));
+  color: var(--ui-text-primary, #f4f4f5);
+  box-shadow: var(--glass-shadow-hover, var(--ui-shadow-popover));
+  -webkit-backdrop-filter: var(--glass-backdrop, blur(20px));
+  backdrop-filter: var(--glass-backdrop, blur(20px));
+  transition:
+    background-color var(--duration-normal) var(--ease-expo-out),
+    border-color var(--duration-fast) var(--ease-smooth),
+    box-shadow var(--duration-normal) var(--ease-expo-out),
+    border-radius var(--duration-normal) var(--ease-expo-out),
+    backdrop-filter var(--duration-normal) var(--ease-smooth);
+}
+
+.ui-card-shell {
+  background-color: var(--glass-bg, var(--card-bg, rgba(16, 16, 19, 0.84)));
+  border-color: var(--glass-border, var(--card-border, rgba(255, 255, 255, 0.12)));
+  color: var(--ui-text-primary, #f4f4f5);
+  box-shadow: var(--glass-shadow, var(--card-shadow));
+  -webkit-backdrop-filter: var(--glass-backdrop, none);
+  backdrop-filter: var(--glass-backdrop, none);
+  transition:
+    background-color var(--duration-normal) var(--ease-expo-out),
+    border-color var(--duration-fast) var(--ease-smooth),
+    box-shadow var(--duration-normal) var(--ease-expo-out),
+    border-radius var(--duration-normal) var(--ease-expo-out);
+}
+
+.ui-card-shell:hover {
+  border-color: var(--glass-border-hover, var(--card-border-hover, rgba(255, 255, 255, 0.22)));
+}
+
+.ui-card-shell-selected {
+  border-color: var(--ui-accent, #3b82f6) !important;
+  box-shadow: var(--card-shadow-selected) !important;
+}
+
+.ui-glass-modal {
+  background-color: var(--glass-elevated-bg, var(--modal-bg, rgba(20, 20, 23, 0.88)));
+  border-color: var(--glass-border, var(--ui-chrome-border-strong, rgba(255, 255, 255, 0.18)));
+  color: var(--ui-text-primary, #f4f4f5);
+  box-shadow: var(--glass-shadow-hover, var(--ui-shadow-popover));
+  -webkit-backdrop-filter: var(--glass-backdrop, blur(22px));
+  backdrop-filter: var(--glass-backdrop, blur(22px));
+  border-radius: var(--glass-radius, 18px);
+}
+
+.ui-glass-radius {
+  border-radius: var(--glass-radius, 14px) !important;
+}
+
+/* Custom scrollbars (WebKit/Blink) */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb, #27272a);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover, #3f3f46);
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Motion timing and curves */
+
+:root {
+  --lg-motion-scale: 1;
+  --ease-expo-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring-snappy: cubic-bezier(0.34, 1.35, 0.64, 1);
+  --ease-spring-gentle: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --duration-fast: calc(130ms * var(--lg-motion-scale, 1));
+  --duration-normal: calc(200ms * var(--lg-motion-scale, 1));
+  --duration-modal: calc(250ms * var(--lg-motion-scale, 1));
+  --duration-exit: calc(165ms * var(--lg-motion-scale, 1));
+}
+
+/* Keyframes */
+@keyframes modalBackdropFade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes modalBackdropOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes modalCardSlide {
+  0% {
+    opacity: 0;
+    transform: scale(0.965) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes modalCardOut {
+  0% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.975) translateY(5px);
+  }
+}
+
+@keyframes drawerRightIn {
+  0% {
+    opacity: 0;
+    transform: translateX(28px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes drawerRightOut {
+  0% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(24px) scale(0.985);
+  }
+}
+
+@keyframes sheetUpIn {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sheetUpOut {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+@keyframes popoverUnfold {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes popoverUnfoldUp {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes toolbarFloatIn {
+  0% {
+    opacity: 0;
+    transform: translateY(5px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toastSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes checkPop {
+  0% {
+    transform: scale(0.75);
+  }
+  55% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes loadingSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes nodeEntrance {
+  0% {
+    opacity: 0;
+    transform: scale(0.96) translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Motion Classes */
+.modal-backdrop-animate {
+  animation: modalBackdropFade var(--duration-normal) var(--ease-expo-out) forwards;
+}
+
+.modal-backdrop-exit {
+  animation: modalBackdropOut var(--duration-exit) var(--ease-exit) forwards;
+}
+
+.modal-card-animate {
+  animation: modalCardSlide var(--duration-modal) var(--ease-expo-out) forwards;
+  will-change: transform, opacity;
+}
+
+.modal-card-exit {
+  animation: modalCardOut var(--duration-exit) var(--ease-exit) forwards;
+  will-change: transform, opacity;
+}
+
+.drawer-right-enter {
+  animation: sheetUpIn 230ms var(--ease-expo-out) forwards;
+  will-change: transform, opacity;
+}
+
+.drawer-right-exit {
+  animation: sheetUpOut var(--duration-exit) var(--ease-exit) forwards;
+  will-change: transform, opacity;
+}
+
+@media (min-width: 640px) {
+  .drawer-right-enter {
+    animation: drawerRightIn 240ms var(--ease-expo-out) forwards;
+  }
+
+  .drawer-right-exit {
+    animation: drawerRightOut var(--duration-exit) var(--ease-exit) forwards;
+  }
+}
+
+.node-entrance-animate {
+  animation: nodeEntrance 150ms var(--ease-expo-out) forwards;
+}
+
+.toolbar-float-enter {
+  animation: toolbarFloatIn 155ms var(--ease-expo-out) forwards;
+  transform-origin: bottom center;
+  will-change: transform, opacity;
+}
+
+.popover-animate {
+  animation: popoverUnfold 155ms var(--ease-expo-out) forwards;
+  transform-origin: top right;
+}
+
+.popover-animate-center {
+  animation: popoverUnfold 155ms var(--ease-expo-out) forwards;
+  transform-origin: top center;
+}
+
+.popover-animate-up {
+  animation: popoverUnfoldUp 155ms var(--ease-expo-out) forwards;
+  transform-origin: bottom center;
+}
+
+.toast-animate {
+  animation: toastSlideUp var(--duration-normal) var(--ease-spring-snappy) forwards;
+}
+
+.check-pop {
+  animation: checkPop 210ms var(--ease-spring-snappy) forwards;
+}
+
+.loading-sweep {
+  animation: loadingSweep 1.25s var(--ease-smooth) infinite;
+}
+
+/* Smooth CSS Grid Accordion (Collapsing Card Bodies & Expandable Forms) */
+.collapse-accordion {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition: grid-template-rows 210ms var(--ease-expo-out),
+              opacity 165ms var(--ease-smooth);
+}
+
+.collapse-accordion[data-collapsed='true'] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.collapse-accordion-inner {
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Tactile Button Feedback */
+.btn-tactile {
+  transition: transform var(--duration-fast) var(--ease-expo-out),
+              background-color var(--duration-fast) var(--ease-smooth),
+              border-color var(--duration-fast) var(--ease-smooth),
+              color var(--duration-fast) var(--ease-smooth),
+              box-shadow var(--duration-fast) var(--ease-smooth),
+              opacity var(--duration-fast) var(--ease-smooth);
+}
+.btn-tactile:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.btn-pill-tactile {
+  transition: transform var(--duration-fast) var(--ease-expo-out),
+              background-color var(--duration-fast) var(--ease-smooth),
+              color var(--duration-fast) var(--ease-smooth),
+              border-color var(--duration-fast) var(--ease-smooth);
+}
+.btn-pill-tactile:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+/* Tactile Spatial Drag Elevation on React Flow Canvas */
+.react-flow__node.dragging {
+  cursor: var(--cursor-grabbing, grabbing) !important;
+  z-index: 1000 !important;
+}
+
+.react-flow__node.dragging .group {
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 1px rgba(255, 255, 255, 0.15)) !important;
+  transform: scale(1.012);
+  transition: transform 110ms var(--ease-expo-out), filter 150ms ease;
+}
+
+/* Reveal card chrome & port handles when selected or actively connecting */
+.react-flow__node.selected .card-header-actions {
+  display: flex !important;
+  opacity: 1 !important;
+}
+.react-flow__node.selected .react-flow__handle,
+.react-flow__handle.connecting {
+  opacity: 0.9 !important;
+}
+
+/* Chamfered Architectural Geometry */
+.chamfer-card {
+  clip-path: polygon(
+    14px 0%,
+    calc(100% - 14px) 0%,
+    100% 14px,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    14px 100%,
+    0% calc(100% - 14px),
+    0% 14px
+  );
+  border-radius: 4px;
+}
+
+/* Accessibility: prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .modal-backdrop-animate,
+  .modal-backdrop-exit,
+  .modal-card-animate,
+  .modal-card-exit,
+  .drawer-right-enter,
+  .drawer-right-exit,
+  .node-entrance-animate,
+  .toolbar-float-enter,
+  .popover-animate,
+  .popover-animate-center,
+  .popover-animate-up,
+  .toast-animate,
+  .check-pop,
+  .loading-sweep {
+    animation: none !important;
+    transform: none !important;
+  }
+  .btn-tactile:active,
+  .btn-pill-tactile:active,
+  .react-flow__node.dragging .group {
+    transform: none !important;
+  }
+}
+
+/* Synchronize Dark/Light surface polarity switches in a single frame with zero text-on-card invert flash */
+[data-theme-snap="true"],
+[data-theme-snap="true"] * {
+  transition-duration: 0ms !important;
+}
