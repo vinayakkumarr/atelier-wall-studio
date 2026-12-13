@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 120 120" fill="none">
+  <title>Atelier Wall Favicon</title>
+  <rect x="2" y="2" width="116" height="116" rx="26" fill="#0B0C0F" />
+  <rect x="3" y="3" width="114" height="114" rx="25" stroke="#F4F1EA" stroke-opacity="0.14" stroke-width="2" />
+  <g transform="translate(14, 14) scale(0.7667)">
+    <path d="M14.26 105.81 L52.00 14.20 H105.74 V105.81 H85.89 V31.91 H65.09 L34.65 105.81 Z" fill="#F4F1EA" />
+    <path d="M65.53 60.73 H85.89 V77.77 H58.51 Z" fill="#3B82F6" />
+  </g>
+</svg>
