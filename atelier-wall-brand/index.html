@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Atelier · Wall — Brand Identity Guidelines</title>
+<link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+<style>
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../atelier-wall/src/assets/fonts/inter-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('../atelier-wall/src/assets/fonts/inter-latin-500-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('../atelier-wall/src/assets/fonts/inter-latin-600-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('../atelier-wall/src/assets/fonts/inter-latin-700-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../atelier-wall/src/assets/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('../atelier-wall/src/assets/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('../atelier-wall/src/assets/fonts/jetbrains-mono-latin-600-normal.woff2') format('woff2');
+  }
+
+  :root {
+    --paper: #F4F1EA;
+    --paper-elevated: #FAF8F4;
+    --ink: #0B0C0F;
+    --ink-soft: #3E434D;
+    --ink-muted: #6C727E;
+    --rule: #DCD6CA;
+    --rule-strong: #C3BCB0;
+    --cobalt: #2563EB;
+    --cobalt-sky: #3B82F6;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.58;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Top Editorial Navigation */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(244, 241, 234, 0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .topbar-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .brand-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-links a {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: color 0.15s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* Layout Shell */
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+  section {
+    padding: 76px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .sec-meta {
+    margin-bottom: 36px;
+  }
+  .sec-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cobalt);
+    font-weight: 600;
+  }
+  h2 {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    margin-top: 6px;
+  }
+  .sec-lead {
+    max-width: 640px;
+    font-size: 15px;
+    color: var(--ink-soft);
+    margin-top: 10px;
+  }
+
+  /* Cover Hero */
+  .hero {
+    padding: 84px 0 76px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 52px;
+    align-items: center;
+  }
+  .hero-kicker {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-size: 46px;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+  .hero p {
+    font-size: 16px;
+    color: var(--ink-soft);
+    max-width: 520px;
+    margin-bottom: 32px;
+  }
+  .hero-specs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--rule);
+    padding-top: 18px;
+    gap: 16px;
+  }
+  .spec-k { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; color: var(--ink-muted); text-transform: uppercase; }
+  .spec-v { font-size: 13px; font-weight: 600; margin-top: 4px; }
+
+  /* Interactive Surface Showcase */
+  .surface-stage {
+    border: 1px solid var(--rule-strong);
+    background: #0B0C0F;
+    color: #F4F1EA;
+    padding: 36px;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  .surface-stage-inner {
+    min-height: 270px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+  }
+  .surface-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(128, 128, 128, 0.24);
+    padding-top: 16px;
+    margin-top: 12px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .surface-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .surf-btn {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 10px;
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .surf-btn.active {
+    background: var(--cobalt-sky);
+    border-color: var(--cobalt-sky);
+    color: #FFFFFF;
+  }
+
+  /* Cards & Grids */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+  .card {
+    background: var(--paper-elevated);
+    border: 1px solid var(--rule);
+    padding: 28px;
+  }
+  .card.dark {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: #1F222A;
+  }
+  .card-tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 10px;
+  }
+  .card h3 {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    margin-bottom: 8px;
+  }
+  .card p {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  .card.dark p { color: #B4B8C2; }
+
+  /* Lockup Showcase Tiles */
+  .tile {
+    border: 1px solid var(--rule);
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 200px;
+  }
+  .tile.light { background: #F4F1EA; color: #0B0C0F; }
+  .tile.white { background: #FFFFFF; color: #0B0C0F; }
+  .tile.dark { background: #0B0C0F; color: #F4F1EA; border-color: #1D2028; }
+  .tile.black { background: #000000; color: #FFFFFF; border-color: #1A1A1A; }
+  .tile-center { display: flex; align-items: center; justify-content: center; flex: 1; }
+  .tile-foot {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    opacity: 0.65;
+  }
+
+  /* Swatches */
+  .swatch {
+    border: 1px solid var(--rule);
+    background: var(--paper-elevated);
+    overflow: hidden;
+  }
+  .swatch-fill {
+    height: 96px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 12px 14px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+  .swatch-body { padding: 14px; }
+  .swatch-name { font-size: 14px; font-weight: 600; }
+  .swatch-role { font-size: 12px; color: var(--ink-muted); margin-top: 3px; }
+  .swatch-meta {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* Mockups */
+  .browser-mock {
+    border: 1px solid var(--rule-strong);
+    overflow: hidden;
+  }
+  .browser-chrome {
+    height: 40px;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    gap: 10px;
+  }
+  .browser-chrome.light { background: #E7E8EB; color: #1F2328; }
+  .browser-chrome.dark { background: #1E2025; color: #E5E7EB; }
+  .tab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 8px 8px 0 0;
+    font-size: 11.5px;
+    font-weight: 500;
+    margin-top: 6px;
+    height: 34px;
+  }
+  .tab.light { background: #FFFFFF; color: #0B0C0F; }
+  .tab.dark { background: #0B0C0F; color: #F4F1EA; }
+  .dots { display: flex; gap: 6px; }
+  .dots span { width: 9px; height: 9px; border-radius: 50%; background: rgba(128,128,128,0.35); }
+
+  /* App Product Chrome Mock */
+  .product-mock {
+    background: #0B0C0F;
+    background-image: radial-gradient(#2A2E3A 1.15px, transparent 1.15px);
+    background-size: 24px 24px;
+    border: 1px solid #1E222B;
+    height: 320px;
+    position: relative;
+    overflow: hidden;
+    color: #F4F1EA;
+  }
+  .ruler-top {
+    position: absolute; top: 0; left: 18px; right: 0; height: 18px;
+    background: rgba(14, 15, 19, 0.9);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; gap: 58px; padding-left: 24px;
+    font-family: var(--font-mono); font-size: 8.5px; color: #6B7280;
+  }
+  .ruler-left {
+    position: absolute; top: 18px; left: 0; bottom: 0; width: 18px;
+    background: rgba(14, 15, 19, 0.9);
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .ruler-corner {
+    position: absolute; top: 0; left: 0; width: 18px; height: 18px;
+    background: #14161C; border-right: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .app-nav {
+    position: absolute; top: 28px; left: 28px;
+    height: 36px; padding: 0 12px; border-radius: 12px;
+    background: rgba(20, 22, 27, 0.78);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.12);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .canvas-card {
+    position: absolute; top: 96px; left: 68px; width: 290px;
+    background: rgba(20, 22, 27, 0.88);
+    border: 1px solid rgba(59, 130, 246, 0.45);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+
+  /* Tactile Physical Notebook Mockup */
+  .notebook-stage {
+    background: #E5E0D5;
+    border: 1px solid var(--rule);
+    padding: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+  }
+  .linen-book {
+    width: 196px;
+    height: 256px;
+    background: #16181D;
+    border-radius: 3px 10px 10px 3px;
+    box-shadow: -6px 10px 24px rgba(11,12,15,0.22), inset 10px 0 18px rgba(0,0,0,0.45);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border-left: 4px solid #090A0D;
+  }
+  .foil-band {
+    position: absolute; bottom: 26px; left: 24px; right: 24px;
+    border-top: 1px solid rgba(181, 137, 66, 0.35);
+    padding-top: 8px;
+    display: flex; justify-content: space-between;
+    font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.14em; color: #B58942;
+  }
+  .cotton-card {
+    width: 240px;
+    height: 144px;
+    background: #FAF8F3;
+    border: 1px solid #D9D2C4;
+    box-shadow: 0 10px 24px rgba(11,12,15,0.08);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  footer {
+    padding: 44px 0 64px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  @media (max-width: 960px) {
+    .hero-grid, .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 34px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand-pill" href="#top">
+      <svg width="20" height="20" viewBox="0 0 120 120" fill="none">
+        <path d="M14.00 106.00 L52.00 14.00 H106.00 V106.00 H85.50 V32.20 H65.58 L35.10 106.00 Z" fill="#0B0C0F"/>
+        <path d="M65.58 60.50 H85.50 V78.00 H58.35 Z" fill="#2563EB"/>
+      </svg>
+      <svg height="11" viewBox="0 0 334.3 64" style="color:#0B0C0F;"><path d="M0.00 64 L21.00 0 H33.00 L54.00 64 H44.74 L39.36 47.6 H14.64 L9.26 64 Z M17.14 40 H36.86 L27.84 12.5 H26.16 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M57.80 0 H103.80 V8.20 H85.40 V64 H76.20 V8.20 H57.80 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M112.30 0 H152.30 V8.20 H121.50 V27.6 H146.80 V35.20 H121.50 V55.80 H152.30 V64 H112.30 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M164.80 0 H174.00 V55.80 H202.30 V64 H164.80 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M212.80 0 H222.00 V64 H212.80 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M235.50 0 H275.50 V8.20 H244.70 V27.6 H270.00 V35.20 H244.70 V55.80 H275.50 V64 H235.50 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M288.50 0 H313.00 C325.00 0 332.50 7.2 332.50 18.25 C332.50 27.9 326.10 34.8 316.50 36.1 L334.30 64 H323.50 L306.10 36.6 H297.70 V64 H288.50 Z M297.70 8.20 V28.4 H312.30 C319.10 28.4 323.10 24.4 323.10 18.25 C323.10 12.1 319.10 8.20 312.30 8.20 Z" fill="currentColor" fill-rule="evenodd" /></svg>
+      <span style="width:1px;height:12px;background:#0B0C0F;opacity:0.2;"></span>
+      <span style="font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:0.14em;color:var(--cobalt);">GUIDELINES</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#thesis">01 Thesis</a>
+      <a href="#construction">02 Construction</a>
+      <a href="#lockups">03 Lockups</a>
+      <a href="#color">04 Color</a>
+      <a href="#typography">05 Typography</a>
+      <a href="#applications">06 Applications</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container" id="top">
+
+  <!-- COVER HERO -->
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-kicker">Atelier · Wall — Visual Identity Guidelines</div>
+        <h1>Atelier · Wall.<br/>Tactile precision for spatial thought.</h1>
+        <p>
+          An architectural brand identity designed for architects, designers, writers, and independent thinkers.
+          Built on disciplined proportion, figure-ground tension, and restrained materiality—allowing ideas on the wall to take center stage.
+        </p>
+        <div class="hero-specs">
+          <div>
+            <div class="spec-k">Emblem</div>
+            <div class="spec-v">Drafting Monolith</div>
+          </div>
+          <div>
+            <div class="spec-k">Core Palette</div>
+            <div class="spec-v">Obsidian · Chalk · Cobalt</div>
+          </div>
+          <div>
+            <div class="spec-k">Wordmark</div>
+            <div class="spec-v">Custom Vector Grotesque</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="surface-stage" id="heroStage">
+        <div class="surface-stage-inner">
+          <svg id="heroLockup" width="380" height="70" viewBox="0 0 660 120" fill="none" style="max-width:100%;">
+            <g transform="translate(10, 12) scale(0.8)">
+              <path id="heroFrame" d="M14.26 105.81 L52.00 14.20 H105.74 V105.81 H85.89 V31.91 H65.09 L34.65 105.81 Z" fill="#F4F1EA"/>
+              <path id="heroBeam" d="M65.53 60.73 H85.89 V77.77 H58.51 Z" fill="#3B82F6"/>
+            </g>
+            <g id="heroWm" transform="translate(136, 28)" style="color:#F4F1EA;"><path d="M0.00 64 L21.00 0 H33.00 L54.00 64 H44.74 L39.36 47.6 H14.64 L9.26 64 Z M17.14 40 H36.86 L27.84 12.5 H26.16 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M57.80 0 H103.80 V8.20 H85.40 V64 H76.20 V8.20 H57.80 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M112.30 0 H152.30 V8.20 H121.50 V27.6 H146.80 V35.20 H121.50 V55.80 H152.30 V64 H112.30 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M164.80 0 H174.00 V55.80 H202.30 V64 H164.80 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M212.80 0 H222.00 V64 H212.80 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M235.50 0 H275.50 V8.20 H244.70 V27.6 H270.00 V35.20 H244.70 V55.80 H275.50 V64 H235.50 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M288.50 0 H313.00 C325.00 0 332.50 7.2 332.50 18.25 C332.50 27.9 326.10 34.8 316.50 36.1 L334.30 64 H323.50 L306.10 36.6 H297.70 V64 H288.50 Z M297.70 8.20 V28.4 H312.30 C319.10 28.4 323.10 24.4 323.10 18.25 C323.10 12.1 319.10 8.20 312.30 8.20 Z" fill="currentColor" fill-rule="evenodd" /></g>
+            <rect id="heroDiv" x="498" y="34" width="2" height="52" fill="#F4F1EA" fill-opacity="0.22"/>
+            <g id="heroWall" transform="translate(524, 47)" style="color:#3B82F6;"><path d="M0.00 0 H4.30 L8.80 19.2 L12.80 5.2 H16.20 L20.20 19.2 L24.70 0 H29.00 L22.40 26 H18.40 L14.50 12.2 L10.60 26 H6.60 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M32.60 26 L41.10 0 H46.10 L54.60 26 H50.39 L48.30 19.6 H38.90 L36.81 26 Z M40.08 16 H47.12 L43.36 4.5 H43.84 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M60.40 0 H64.60 V22.20 H77.40 V26 H60.40 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M84.20 0 H88.40 V22.20 H101.20 V26 H84.20 Z" fill="currentColor" fill-rule="evenodd" /></g>
+          </svg>
+
+          <svg width="72" height="72" viewBox="0 0 120 120" fill="none">
+            <path id="heroMarkFrame" d="M14.26 105.81 L52.00 14.20 H105.74 V105.81 H85.89 V31.91 H65.09 L34.65 105.81 Z" fill="#F4F1EA"/>
+            <path id="heroMarkBeam" d="M65.53 60.73 H85.89 V77.77 H58.51 Z" fill="#3B82F6"/>
+          </svg>
+        </div>
+
+        <div class="surface-controls">
+          <span style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.1em;opacity:0.7;">SURFACE PREVIEW</span>
+          <div class="surface-btns">
+            <button class="surf-btn active" onclick="setSurface('obsidian', this)">Obsidian</button>
+            <button class="surf-btn" onclick="setSurface('ivory', this)">Ivory</button>
+            <button class="surf-btn" onclick="setSurface('olfa', this)">Olfa Green</button>
+            <button class="surf-btn" onclick="setSurface('blueprint', this)">Cyanotype</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 01 BRAND THESIS & POSITIONING -->
+  <section id="thesis">
+    <div class="sec-meta">
+      <div class="sec-num">01 · Brand Thesis &amp; Positioning</div>
+      <h2>The studio wall, distilled into one form</h2>
+      <p class="sec-lead">Atelier · Wall bridges physical studio craft and spatial software—replacing cluttered canvas tropes with calm architectural order.</p>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:24px;">
+      <div class="card">
+        <div class="card-tag">Form &amp; Concept</div>
+        <h3>Incline, Wall &amp; Datum</h3>
+        <p>The mark fuses three structural ideas in one unbroken silhouette: an inclined drafting ramp (“A”), a 90° plumb studio wall, and an active Cobalt datum beam framing an open right-triangle drafting counter.</p>
+      </div>
+      <div class="card">
+        <div class="card-tag">Perceptual Engineering</div>
+        <h3>Optically Calibrated</h3>
+        <p>To prevent light shapes from bleeding visually on dark backgrounds, positive and negative versions use calibrated stroke weights and apertures—delivering identical perceived balance in light and dark contexts.</p>
+      </div>
+      <div class="card">
+        <div class="card-tag">Category Territory</div>
+        <h3>Tactile Studio Craft</h3>
+        <p>Rather than imitating sticky-note collaboration boards or abstract node graphs, the identity draws directly from self-healing cutting mats, architectural blueprints, and Swiss typographic discipline.</p>
+      </div>
+    </div>
+
+    <div class="card" style="padding:28px;">
+      <div class="card-tag">Category Landscape</div>
+      <svg viewBox="0 0 920 280" width="100%" style="margin-top:6px;">
+        <line x1="460" y1="24" x2="460" y2="256" stroke="#C3BCB0" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="40" y1="140" x2="880" y2="140" stroke="#C3BCB0" stroke-width="1" stroke-dasharray="3 3"/>
+        <text x="460" y="14" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#6C727E" letter-spacing="0.08em">STRUCTURAL PRECISION</text>
+        <text x="460" y="274" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#6C727E" letter-spacing="0.08em">INFORMAL IDEATION</text>
+        <text x="40" y="132" font-family="JetBrains Mono" font-size="10" fill="#6C727E" letter-spacing="0.08em">TACTILE STUDIO</text>
+        <text x="880" y="132" text-anchor="end" font-family="JetBrains Mono" font-size="10" fill="#6C727E" letter-spacing="0.08em">ENTERPRISE UTILITY</text>
+
+        <circle cx="660" cy="204" r="4.5" fill="#9CA3AF"/><text x="672" y="208" font-family="Inter" font-size="12" fill="#5B616E">Whiteboard Collaboration Suites</text>
+        <circle cx="240" cy="212" r="4.5" fill="#9CA3AF"/><text x="252" y="216" font-family="Inter" font-size="12" fill="#5B616E">Expressive Sketch Canvases</text>
+        <circle cx="650" cy="86" r="4.5" fill="#9CA3AF"/><text x="662" y="90" font-family="Inter" font-size="12" fill="#5B616E">Graph Knowledge Bases</text>
+        <circle cx="260" cy="176" r="4.5" fill="#9CA3AF"/><text x="272" y="180" font-family="Inter" font-size="12" fill="#5B616E">Creative Moodboards</text>
+
+        <rect x="148" y="42" width="198" height="54" fill="#0B0C0F" rx="4"/>
+        <g transform="translate(162, 53) scale(0.26)">
+          <path d="M14.26 105.81 L52.00 14.20 H105.74 V105.81 H85.89 V31.91 H65.09 L34.65 105.81 Z" fill="#F4F1EA"/>
+          <path d="M65.53 60.73 H85.89 V77.77 H58.51 Z" fill="#3B82F6"/>
+        </g>
+        <text x="202" y="66" font-family="Inter" font-size="12" font-weight="600" fill="#F4F1EA">ATELIER · WALL</text>
+        <text x="202" y="81" font-family="JetBrains Mono" font-size="9" fill="#3B82F6">Tactile Drafting Studio</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 02 SYMBOL CONSTRUCTION & OPTICAL ENGINEERING -->
+  <section id="construction">
+    <div class="sec-meta">
+      <div class="sec-num">02 · Symbol Construction &amp; Optical Engineering</div>
+      <h2>Precision proportion &amp; irradiation calibration</h2>
+      <p class="sec-lead">Every slope, stem, and negative-space channel is drafted on a balanced 1:1 grid and compensated for dark and light surface perception.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card dark" style="padding:32px;">
+        <div class="card-tag" style="color:#60A5FA;">Construction Geometry</div>
+        <svg viewBox="0 0 580 350" width="100%" style="margin-top:10px;">
+          <defs>
+            <pattern id="bpGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="0.8"/>
+            </pattern>
+          </defs>
+          <rect x="14" y="14" width="324" height="324" fill="url(#bpGrid)" stroke="rgba(255,255,255,0.12)"/>
+          <g transform="translate(20, 20) scale(2.6)">
+            <rect x="14" y="14" width="92" height="92" fill="none" stroke="rgba(96,165,250,0.38)" stroke-width="0.45" stroke-dasharray="1.5 1.5"/>
+            <path d="M14.00 106.00 L52.00 14.00 H106.00 V106.00 H85.50 V32.20 H65.58 L35.10 106.00 Z" fill="rgba(244,241,234,0.18)" stroke="#F4F1EA" stroke-width="0.7"/>
+            <path d="M65.58 60.50 H85.50 V78.00 H58.35 Z" fill="rgba(59,130,246,0.34)" stroke="#60A5FA" stroke-width="0.7"/>
+            <line x1="7" y1="122.4" x2="57" y2="2.4" stroke="#60A5FA" stroke-width="0.4" stroke-dasharray="1.5 1.5"/>
+            <line x1="106" y1="6" x2="106" y2="114" stroke="#F4F1EA" stroke-opacity="0.45" stroke-width="0.4" stroke-dasharray="1.5 1.5"/>
+            <line x1="56.5" y1="69" x2="66.8" y2="69" stroke="#FBBF24" stroke-width="0.9"/>
+          </g>
+
+          <text x="364" y="54" font-family="JetBrains Mono" font-size="10.5" fill="#F4F1EA">OPTICAL BOUNDARY</text>
+          <text x="364" y="70" font-family="JetBrains Mono" font-size="9.5" fill="#9CA3AF">1 : 1 Square Grid Frame</text>
+
+          <text x="364" y="114" font-family="JetBrains Mono" font-size="10.5" fill="#F4F1EA">STRUCTURAL AXES</text>
+          <text x="364" y="130" font-family="JetBrains Mono" font-size="9.5" fill="#9CA3AF">67.6° Drafting Incline</text>
+          <text x="364" y="145" font-family="JetBrains Mono" font-size="9.5" fill="#9CA3AF">90.0° Plumb Vertical Wall</text>
+
+          <text x="364" y="189" font-family="JetBrains Mono" font-size="10.5" fill="#FBBF24">NEGATIVE APERTURE</text>
+          <text x="364" y="205" font-family="JetBrains Mono" font-size="9.5" fill="#9CA3AF">Parallel light-channel cut</text>
+          <text x="364" y="220" font-family="JetBrains Mono" font-size="9.5" fill="#9CA3AF">Preserves clarity at 16 px</text>
+
+          <text x="364" y="264" font-family="JetBrains Mono" font-size="10.5" fill="#60A5FA">CANTILEVER BEAM</text>
+          <text x="364" y="280" font-family="JetBrains Mono" font-size="9.5" fill="#9CA3AF">Anchored flush to Wall stem</text>
+          <text x="364" y="295" font-family="JetBrains Mono" font-size="9.5" fill="#9CA3AF">Optically thinned horizontal bar</text>
+        </svg>
+      </div>
+
+      <div class="card">
+        <div class="card-tag">Positive &amp; Negative Masters</div>
+        <h3>Calibrated for light and dark surfaces</h3>
+        <p style="margin-bottom:20px;">
+          Dedicated positive and negative vector masters adjust stroke thickness and channel aperture subtly between light paper and dark surfaces so both render with equal visual weight.
+        </p>
+
+        <div class="grid-2" style="gap:14px;">
+          <div class="tile light" style="min-height:170px;padding:20px;">
+            <div class="tile-center">
+              <svg width="86" height="86" viewBox="0 0 120 120"><path d="M14.00 106.00 L52.00 14.00 H106.00 V106.00 H85.50 V32.20 H65.58 L35.10 106.00 Z" fill="#0B0C0F"/><path d="M65.58 60.50 H85.50 V78.00 H58.35 Z" fill="#2563EB"/></svg>
+            </div>
+            <div class="tile-foot"><span>Light Ground Master</span><span>1-bit &amp; Dual</span></div>
+          </div>
+          <div class="tile dark" style="min-height:170px;padding:20px;">
+            <div class="tile-center">
+              <svg width="86" height="86" viewBox="0 0 120 120"><path d="M14.26 105.81 L52.00 14.20 H105.74 V105.81 H85.89 V31.91 H65.09 L34.65 105.81 Z" fill="#F4F1EA"/><path d="M65.53 60.73 H85.89 V77.77 H58.51 Z" fill="#3B82F6"/></svg>
+            </div>
+            <div class="tile-foot"><span>Dark Ground Master</span><span>Compensated</span></div>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;padding:14px 16px;background:var(--paper);border:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+          <span style="font-family:var(--font-mono);font-size:10px;color:var(--ink-muted);letter-spacing:0.08em;">SCALE LEGIBILITY (48px → 16px)</span>
+          <div style="display:flex;align-items:center;gap:18px;">
+            <svg width="48" height="48" viewBox="0 0 120 120"><path d="M14.00 106.00 L52.00 14.00 H106.00 V106.00 H85.50 V32.20 H65.58 L35.10 106.00 Z" fill="#0B0C0F"/><path d="M65.58 60.50 H85.50 V78.00 H58.35 Z" fill="#0B0C0F"/></svg>
+            <svg width="32" height="32" viewBox="0 0 120 120"><path d="M14.00 106.00 L52.00 14.00 H106.00 V106.00 H85.50 V32.20 H65.58 L35.10 106.00 Z" fill="#0B0C0F"/><path d="M65.58 60.50 H85.50 V78.00 H58.35 Z" fill="#0B0C0F"/></svg>
+            <svg width="24" height="24" viewBox="0 0 120 120"><path d="M14.00 106.00 L52.00 14.00 H106.00 V106.00 H85.50 V32.20 H65.58 L35.10 106.00 Z" fill="#0B0C0F"/><path d="M65.58 60.50 H85.50 V78.00 H58.35 Z" fill="#0B0C0F"/></svg>
+            <svg width="16" height="16" viewBox="0 0 120 120"><path d="M14.00 106.00 L52.00 14.00 H106.00 V106.00 H85.50 V32.20 H65.58 L35.10 106.00 Z" fill="#0B0C0F"/><path d="M65.58 60.50 H85.50 V78.00 H58.35 Z" fill="#0B0C0F"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 LOCKUPS, CLEAR SPACE & USAGE -->
+  <section id="lockups">
+    <div class="sec-meta">
+      <div class="sec-num">03 · Lockups, Clear Space &amp; Usage</div>
+      <h2>System variants across light, dark &amp; monochrome</h2>
+      <p class="sec-lead">Select the lockup that fits the proportion and contrast of the medium while maintaining the minimum exclusion zone.</p>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:24px;">
+      <div class="tile light">
+        <div class="tile-center">
+          <svg width="460" height="84" viewBox="0 0 660 120" style="max-width:100%;">
+            <g transform="translate(10,12) scale(0.8)"><path d="M14.00 106.00 L52.00 14.00 H106.00 V106.00 H85.50 V32.20 H65.58 L35.10 106.00 Z" fill="#0B0C0F"/><path d="M65.58 60.50 H85.50 V78.00 H58.35 Z" fill="#2563EB"/></g>
+            <g transform="translate(136,28)" style="color:#0B0C0F;"><path d="M0.00 64 L21.00 0 H33.00 L54.00 64 H44.74 L39.36 47.6 H14.64 L9.26 64 Z M17.14 40 H36.86 L27.84 12.5 H26.16 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M57.80 0 H103.80 V8.20 H85.40 V64 H76.20 V8.20 H57.80 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M112.30 0 H152.30 V8.20 H121.50 V27.6 H146.80 V35.20 H121.50 V55.80 H152.30 V64 H112.30 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M164.80 0 H174.00 V55.80 H202.30 V64 H164.80 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M212.80 0 H222.00 V64 H212.80 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M235.50 0 H275.50 V8.20 H244.70 V27.6 H270.00 V35.20 H244.70 V55.80 H275.50 V64 H235.50 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M288.50 0 H313.00 C325.00 0 332.50 7.2 332.50 18.25 C332.50 27.9 326.10 34.8 316.50 36.1 L334.30 64 H323.50 L306.10 36.6 H297.70 V64 H288.50 Z M297.70 8.20 V28.4 H312.30 C319.10 28.4 323.10 24.4 323.10 18.25 C323.10 12.1 319.10 8.20 312.30 8.20 Z" fill="currentColor" fill-rule="evenodd" /></g>
+            <rect x="498" y="34" width="2" height="52" fill="#0B0C0F" fill-opacity="0.20"/>
+            <g transform="translate(524,47)" style="color:#2563EB;"><path d="M0.00 0 H4.30 L8.80 19.2 L12.80 5.2 H16.20 L20.20 19.2 L24.70 0 H29.00 L22.40 26 H18.40 L14.50 12.2 L10.60 26 H6.60 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M32.60 26 L41.10 0 H46.10 L54.60 26 H50.39 L48.30 19.6 H38.90 L36.81 26 Z M40.08 16 H47.12 L43.36 4.5 H43.84 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M60.40 0 H64.60 V22.20 H77.40 V26 H60.40 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M84.20 0 H88.40 V22.20 H101.20 V26 H84.20 Z" fill="currentColor" fill-rule="evenodd" /></g>
+          </svg>
+        </div>
+        <div class="tile-foot"><span>Primary Horizontal — Light</span><span>atelier-primary-light.svg</span></div>
+      </div>
+
+      <div class="tile dark">
+        <div class="tile-center">
+          <svg width="460" height="84" viewBox="0 0 660 120" style="max-width:100%;">
+            <g transform="translate(10,12) scale(0.8)"><path d="M14.26 105.81 L52.00 14.20 H105.74 V105.81 H85.89 V31.91 H65.09 L34.65 105.81 Z" fill="#F4F1EA"/><path d="M65.53 60.73 H85.89 V77.77 H58.51 Z" fill="#3B82F6"/></g>
+            <g transform="translate(136,28)" style="color:#F4F1EA;"><path d="M0.00 64 L21.00 0 H33.00 L54.00 64 H44.74 L39.36 47.6 H14.64 L9.26 64 Z M17.14 40 H36.86 L27.84 12.5 H26.16 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M57.80 0 H103.80 V8.20 H85.40 V64 H76.20 V8.20 H57.80 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M112.30 0 H152.30 V8.20 H121.50 V27.6 H146.80 V35.20 H121.50 V55.80 H152.30 V64 H112.30 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M164.80 0 H174.00 V55.80 H202.30 V64 H164.80 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M212.80 0 H222.00 V64 H212.80 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M235.50 0 H275.50 V8.20 H244.70 V27.6 H270.00 V35.20 H244.70 V55.80 H275.50 V64 H235.50 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M288.50 0 H313.00 C325.00 0 332.50 7.2 332.50 18.25 C332.50 27.9 326.10 34.8 316.50 36.1 L334.30 64 H323.50 L306.10 36.6 H297.70 V64 H288.50 Z M297.70 8.20 V28.4 H312.30 C319.10 28.4 323.10 24.4 323.10 18.25 C323.10 12.1 319.10 8.20 312.30 8.20 Z" fill="currentColor" fill-rule="evenodd" /></g>
+            <rect x="498" y="34" width="2" height="52" fill="#F4F1EA" fill-opacity="0.22"/>
+            <g transform="translate(524,47)" style="color:#3B82F6;"><path d="M0.00 0 H4.30 L8.80 19.2 L12.80 5.2 H16.20 L20.20 19.2 L24.70 0 H29.00 L22.40 26 H18.40 L14.50 12.2 L10.60 26 H6.60 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M32.60 26 L41.10 0 H46.10 L54.60 26 H50.39 L48.30 19.6 H38.90 L36.81 26 Z M40.08 16 H47.12 L43.36 4.5 H43.84 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M60.40 0 H64.60 V22.20 H77.40 V26 H60.40 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M84.20 0 H88.40 V22.20 H101.20 V26 H84.20 Z" fill="currentColor" fill-rule="evenodd" /></g>
+          </svg>
+        </div>
+        <div class="tile-foot"><span>Primary Horizontal — Dark</span><span>atelier-primary-dark.svg</span></div>
+      </div>
+
+      <div class="tile white">
+        <div class="tile-center">
+          <svg width="260" height="154" viewBox="0 0 440 260">
+            <g transform="translate(166,22) scale(0.9)"><path d="M14.00 106.00 L52.00 14.00 H106.00 V106.00 H85.50 V32.20 H65.58 L35.10 106.00 Z" fill="#0B0C0F"/><path d="M65.58 60.50 H85.50 V78.00 H58.35 Z" fill="#2563EB"/></g>
+            <g transform="translate(76.25,148) scale(0.86)" style="color:#0B0C0F;"><path d="M0.00 64 L21.00 0 H33.00 L54.00 64 H44.74 L39.36 47.6 H14.64 L9.26 64 Z M17.14 40 H36.86 L27.84 12.5 H26.16 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M57.80 0 H103.80 V8.20 H85.40 V64 H76.20 V8.20 H57.80 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M112.30 0 H152.30 V8.20 H121.50 V27.6 H146.80 V35.20 H121.50 V55.80 H152.30 V64 H112.30 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M164.80 0 H174.00 V55.80 H202.30 V64 H164.80 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M212.80 0 H222.00 V64 H212.80 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M235.50 0 H275.50 V8.20 H244.70 V27.6 H270.00 V35.20 H244.70 V55.80 H275.50 V64 H235.50 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M288.50 0 H313.00 C325.00 0 332.50 7.2 332.50 18.25 C332.50 27.9 326.10 34.8 316.50 36.1 L334.30 64 H323.50 L306.10 36.6 H297.70 V64 H288.50 Z M297.70 8.20 V28.4 H312.30 C319.10 28.4 323.10 24.4 323.10 18.25 C323.10 12.1 319.10 8.20 312.30 8.20 Z" fill="currentColor" fill-rule="evenodd" /></g>
+            <rect x="192" y="216" width="56" height="1.5" fill="#0B0C0F" fill-opacity="0.24"/>
+            <g transform="translate(183.57,228) scale(0.72)" style="color:#2563EB;"><path d="M0.00 0 H4.30 L8.80 19.2 L12.80 5.2 H16.20 L20.20 19.2 L24.70 0 H29.00 L22.40 26 H18.40 L14.50 12.2 L10.60 26 H6.60 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M32.60 26 L41.10 0 H46.10 L54.60 26 H50.39 L48.30 19.6 H38.90 L36.81 26 Z M40.08 16 H47.12 L43.36 4.5 H43.84 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M60.40 0 H64.60 V22.20 H77.40 V26 H60.40 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M84.20 0 H88.40 V22.20 H101.20 V26 H84.20 Z" fill="currentColor" fill-rule="evenodd" /></g>
+          </svg>
+        </div>
+        <div class="tile-foot"><span>Secondary Stacked Lockup</span><span>atelier-stacked-light.svg</span></div>
+      </div>
+
+      <div class="tile black">
+        <div class="tile-center">
+          <svg width="460" height="84" viewBox="0 0 660 120" style="max-width:100%;">
+            <g transform="translate(10,12) scale(0.8)"><path d="M14.26 105.81 L52.00 14.20 H105.74 V105.81 H85.89 V31.91 H65.09 L34.65 105.81 Z" fill="#FFFFFF"/><path d="M65.53 60.73 H85.89 V77.77 H58.51 Z" fill="#FFFFFF"/></g>
+            <g transform="translate(136,28)" style="color:#FFFFFF;"><path d="M0.00 64 L21.00 0 H33.00 L54.00 64 H44.74 L39.36 47.6 H14.64 L9.26 64 Z M17.14 40 H36.86 L27.84 12.5 H26.16 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M57.80 0 H103.80 V8.20 H85.40 V64 H76.20 V8.20 H57.80 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M112.30 0 H152.30 V8.20 H121.50 V27.6 H146.80 V35.20 H121.50 V55.80 H152.30 V64 H112.30 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M164.80 0 H174.00 V55.80 H202.30 V64 H164.80 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M212.80 0 H222.00 V64 H212.80 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M235.50 0 H275.50 V8.20 H244.70 V27.6 H270.00 V35.20 H244.70 V55.80 H275.50 V64 H235.50 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M288.50 0 H313.00 C325.00 0 332.50 7.2 332.50 18.25 C332.50 27.9 326.10 34.8 316.50 36.1 L334.30 64 H323.50 L306.10 36.6 H297.70 V64 H288.50 Z M297.70 8.20 V28.4 H312.30 C319.10 28.4 323.10 24.4 323.10 18.25 C323.10 12.1 319.10 8.20 312.30 8.20 Z" fill="currentColor" fill-rule="evenodd" /></g>
+            <rect x="498" y="34" width="2" height="52" fill="#FFFFFF" fill-opacity="0.28"/>
+            <g transform="translate(524,47)" style="color:#FFFFFF;"><path d="M0.00 0 H4.30 L8.80 19.2 L12.80 5.2 H16.20 L20.20 19.2 L24.70 0 H29.00 L22.40 26 H18.40 L14.50 12.2 L10.60 26 H6.60 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M32.60 26 L41.10 0 H46.10 L54.60 26 H50.39 L48.30 19.6 H38.90 L36.81 26 Z M40.08 16 H47.12 L43.36 4.5 H43.84 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M60.40 0 H64.60 V22.20 H77.40 V26 H60.40 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M84.20 0 H88.40 V22.20 H101.20 V26 H84.20 Z" fill="currentColor" fill-rule="evenodd" /></g>
+          </svg>
+        </div>
+        <div class="tile-foot"><span>Monochrome Reversed</span><span>atelier-monochrome-white.svg</span></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-tag">Clear Space &amp; Minimum Size</div>
+        <h3>Minimum exclusion zone: 0.5× mark height</h3>
+        <div style="margin-top:16px;background:#FAF8F4;border:1px solid var(--rule);padding:20px;display:flex;justify-content:center;">
+          <svg viewBox="0 0 460 160" width="100%">
+            <rect x="20" y="16" width="420" height="128" fill="none" stroke="#2563EB" stroke-width="1" stroke-dasharray="4 3"/>
+            <rect x="52" y="48" width="356" height="64" fill="rgba(37,99,235,0.05)" stroke="rgba(37,99,235,0.28)" stroke-width="0.8"/>
+            <rect x="20" y="16" width="32" height="32" fill="rgba(37,99,235,0.14)"/>
+            <text x="36" y="35" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#2563EB">0.5x</text>
+            <rect x="408" y="112" width="32" height="32" fill="rgba(37,99,235,0.14)"/>
+            <text x="424" y="131" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#2563EB">0.5x</text>
+            <g transform="translate(52, 48) scale(0.538)">
+              <g transform="translate(10,12) scale(0.8)"><path d="M14.00 106.00 L52.00 14.00 H106.00 V106.00 H85.50 V32.20 H65.58 L35.10 106.00 Z" fill="#0B0C0F"/><path d="M65.58 60.50 H85.50 V78.00 H58.35 Z" fill="#2563EB"/></g>
+              <g transform="translate(136,28)" style="color:#0B0C0F;"><path d="M0.00 64 L21.00 0 H33.00 L54.00 64 H44.74 L39.36 47.6 H14.64 L9.26 64 Z M17.14 40 H36.86 L27.84 12.5 H26.16 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M57.80 0 H103.80 V8.20 H85.40 V64 H76.20 V8.20 H57.80 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M112.30 0 H152.30 V8.20 H121.50 V27.6 H146.80 V35.20 H121.50 V55.80 H152.30 V64 H112.30 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M164.80 0 H174.00 V55.80 H202.30 V64 H164.80 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M212.80 0 H222.00 V64 H212.80 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M235.50 0 H275.50 V8.20 H244.70 V27.6 H270.00 V35.20 H244.70 V55.80 H275.50 V64 H235.50 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M288.50 0 H313.00 C325.00 0 332.50 7.2 332.50 18.25 C332.50 27.9 326.10 34.8 316.50 36.1 L334.30 64 H323.50 L306.10 36.6 H297.70 V64 H288.50 Z M297.70 8.20 V28.4 H312.30 C319.10 28.4 323.10 24.4 323.10 18.25 C323.10 12.1 319.10 8.20 312.30 8.20 Z" fill="currentColor" fill-rule="evenodd" /></g>
+              <rect x="498" y="34" width="2" height="52" fill="#0B0C0F" fill-opacity="0.22"/>
+              <g transform="translate(524,47)" style="color:#2563EB;"><path d="M0.00 0 H4.30 L8.80 19.2 L12.80 5.2 H16.20 L20.20 19.2 L24.70 0 H29.00 L22.40 26 H18.40 L14.50 12.2 L10.60 26 H6.60 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M32.60 26 L41.10 0 H46.10 L54.60 26 H50.39 L48.30 19.6 H38.90 L36.81 26 Z M40.08 16 H47.12 L43.36 4.5 H43.84 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M60.40 0 H64.60 V22.20 H77.40 V26 H60.40 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M84.20 0 H88.40 V22.20 H101.20 V26 H84.20 Z" fill="currentColor" fill-rule="evenodd" /></g>
+            </g>
+          </svg>
+        </div>
+        <p style="margin-top:12px;">Minimum digital dimensions: <strong>16 × 16 px</strong> for standalone mark; <strong>112 px</strong> width for horizontal lockup.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-tag">Usage Discipline</div>
+        <h3>Guidelines to preserve integrity</h3>
+        <div class="grid-2" style="gap:12px;margin-top:14px;">
+          <div style="border:1px solid var(--rule);padding:14px;background:#FFF;">
+            <div style="font-family:var(--font-mono);font-size:10px;color:#B91C1C;margin-bottom:6px;">AVOID EFFECTS</div>
+            <p style="font-size:12.5px;">Do not apply gradients, drop shadows, blurs, or bevels to the mark or wordmark.</p>
+          </div>
+          <div style="border:1px solid var(--rule);padding:14px;background:#FFF;">
+            <div style="font-family:var(--font-mono);font-size:10px;color:#B91C1C;margin-bottom:6px;">PRESERVE ORIENTATION</div>
+            <p style="font-size:12.5px;">Keep the right wall vertical at 90°. Never rotate, skew, or stretch the proportions.</p>
+          </div>
+          <div style="border:1px solid var(--rule);padding:14px;background:#FFF;">
+            <div style="font-family:var(--font-mono);font-size:10px;color:#B91C1C;margin-bottom:6px;">KEEP APERTURE OPEN</div>
+            <p style="font-size:12.5px;">Maintain the diagonal gap between the cantilevered beam and the left incline.</p>
+          </div>
+          <div style="border:1px solid var(--rule);padding:14px;background:#FFF;">
+            <div style="font-family:var(--font-mono);font-size:10px;color:#B91C1C;margin-bottom:6px;">USE MASTER VECTORS</div>
+            <p style="font-size:12.5px;">Always place the provided SVG vector paths rather than re-typesetting the wordmark.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 COLOR & MATERIAL SYSTEM -->
+  <section id="color">
+    <div class="sec-meta">
+      <div class="sec-num">04 · Color &amp; Studio Materials</div>
+      <h2>Anchored in physical drafting surfaces</h2>
+      <p class="sec-lead">Neutral architectural surfaces carry the majority of the workspace; Atelier Cobalt marks active focus and structure.</p>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:20px;">
+      <div class="swatch">
+        <div class="swatch-fill" style="background:#0B0C0F;color:#F4F1EA;"><span>PRIMARY INK</span><span>#0B0C0F</span></div>
+        <div class="swatch-body">
+          <div class="swatch-name">Carbon Obsidian</div>
+          <div class="swatch-role">Dark canvas &amp; light-mode ink</div>
+          <div class="swatch-meta"><span>RGB 11 · 12 · 15</span><span>Contrast 18.4:1</span></div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-fill" style="background:#F4F1EA;color:#0B0C0F;border-bottom:1px solid var(--rule);"><span>PRIMARY PAPER</span><span>#F4F1EA</span></div>
+        <div class="swatch-body">
+          <div class="swatch-name">Archival Chalk</div>
+          <div class="swatch-role">Warm paper &amp; dark-mode ink</div>
+          <div class="swatch-meta"><span>RGB 244 · 241 · 234</span><span>Warm Neutral</span></div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-fill" style="background:#2563EB;color:#FFFFFF;"><span>ACCENT · LIGHT</span><span>#2563EB</span></div>
+        <div class="swatch-body">
+          <div class="swatch-name">Atelier Cobalt</div>
+          <div class="swatch-role">Primary accent on light paper</div>
+          <div class="swatch-meta"><span>RGB 37 · 99 · 235</span><span>Contrast 4.6:1</span></div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-fill" style="background:#3B82F6;color:#FFFFFF;"><span>ACCENT · DARK</span><span>#3B82F6</span></div>
+        <div class="swatch-body">
+          <div class="swatch-name">Atelier Sky Cobalt</div>
+          <div class="swatch-role">Primary accent on dark surfaces</div>
+          <div class="swatch-meta"><span>RGB 59 · 130 · 246</span><span>Contrast 5.4:1</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-4">
+      <div class="swatch">
+        <div class="swatch-fill" style="background:#0E1D15;color:#A7F3D0;"><span>CUTTING MAT</span><span>#0E1D15</span></div>
+        <div class="swatch-body"><div class="swatch-name">Olfa Studio Green</div><div class="swatch-role">Self-healing cutting mat</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-fill" style="background:#0B2847;color:#BAE6FD;"><span>BLUEPRINT</span><span>#0B2847</span></div>
+        <div class="swatch-body"><div class="swatch-name">Blueprint Cyanotype</div><div class="swatch-role">Metric coordinate sheets</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-fill" style="background:#B58942;color:#FFFFFF;"><span>STATIONERY</span><span>#B58942</span></div>
+        <div class="swatch-body"><div class="swatch-name">Milled Brass</div><div class="swatch-role">Foil &amp; specimen highlight</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-fill" style="background:#C4573B;color:#FFFFFF;"><span>CLAY MAT</span><span>#C4573B</span></div>
+        <div class="swatch-body"><div class="swatch-name">Terracotta Oxide</div><div class="swatch-role">Warm editorial marker</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 TYPOGRAPHY -->
+  <section id="typography">
+    <div class="sec-meta">
+      <div class="sec-num">05 · Typography &amp; Wordmark Anatomy</div>
+      <h2>Custom wordmark paired with functional UI type</h2>
+      <p class="sec-lead">Bespoke vector geometry anchors the brand signature, while Inter and JetBrains Mono provide high-clarity interface hierarchy.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-tag">Custom Wordmark Anatomy</div>
+        <div style="background:#FAF8F4;border:1px solid var(--rule);padding:26px;margin:14px 0;">
+          <svg width="100%" viewBox="0 0 346.3 84" style="color:#0B0C0F;">
+            <line x1="0" y1="10" x2="346.3" y2="10" stroke="#2563EB" stroke-opacity="0.35" stroke-width="0.8" stroke-dasharray="3 2"/>
+            <line x1="0" y1="74" x2="346.3" y2="74" stroke="#2563EB" stroke-opacity="0.35" stroke-width="0.8" stroke-dasharray="3 2"/>
+            <g transform="translate(6, 10)"><path d="M0.00 64 L21.00 0 H33.00 L54.00 64 H44.74 L39.36 47.6 H14.64 L9.26 64 Z M17.14 40 H36.86 L27.84 12.5 H26.16 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M57.80 0 H103.80 V8.20 H85.40 V64 H76.20 V8.20 H57.80 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M112.30 0 H152.30 V8.20 H121.50 V27.6 H146.80 V35.20 H121.50 V55.80 H152.30 V64 H112.30 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M164.80 0 H174.00 V55.80 H202.30 V64 H164.80 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M212.80 0 H222.00 V64 H212.80 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M235.50 0 H275.50 V8.20 H244.70 V27.6 H270.00 V35.20 H244.70 V55.80 H275.50 V64 H235.50 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M288.50 0 H313.00 C325.00 0 332.50 7.2 332.50 18.25 C332.50 27.9 326.10 34.8 316.50 36.1 L334.30 64 H323.50 L306.10 36.6 H297.70 V64 H288.50 Z M297.70 8.20 V28.4 H312.30 C319.10 28.4 323.10 24.4 323.10 18.25 C323.10 12.1 319.10 8.20 312.30 8.20 Z" fill="currentColor" fill-rule="evenodd" /></g>
+          </svg>
+        </div>
+        <p><strong>Optical Craft:</strong> Custom-drawn grotesque letterforms feature horizontally thinned crossbars (-11% relative to vertical stems) and manually balanced pair kerning across open intervals (A–T, T–E, and L–I).</p>
+      </div>
+
+      <div class="card">
+        <div class="card-tag">Interface &amp; Coordinate Type System</div>
+        <div style="display:flex;flex-direction:column;gap:18px;margin-top:14px;">
+          <div style="border-bottom:1px solid var(--rule);padding-bottom:16px;">
+            <div style="font-family:var(--font-mono);font-size:10px;color:var(--cobalt);">PRIMARY UI · INTER</div>
+            <div style="font-size:23px;font-weight:600;letter-spacing:-0.025em;margin-top:4px;">Clarity over ornament on every wall.</div>
+            <div style="font-size:13px;color:var(--ink-muted);margin-top:4px;">Weights 400 · 500 · 600 · 700 for cards, navigation, and notes.</div>
+          </div>
+          <div>
+            <div style="font-family:var(--font-mono);font-size:10px;color:var(--cobalt);">TECHNICAL TELEMETRY · JETBRAINS MONO</div>
+            <div style="font-family:var(--font-mono);font-size:13px;color:var(--ink-soft);margin-top:6px;">
+              0123456789 · SCALE 1:1 · 240 × 120 MM
+            </div>
+            <div style="font-size:13px;color:var(--ink-muted);margin-top:4px;">Used for ruler graduations, tags, shortcuts, and title-block metadata.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 APPLICATIONS & MOCKUPS -->
+  <section id="applications" style="border-bottom:none;">
+    <div class="sec-meta">
+      <div class="sec-num">06 · Applications</div>
+      <h2>Across digital chrome &amp; physical studio artifacts</h2>
+      <p class="sec-lead">Cohesive identity behavior across browser tabs, desktop icons, the live workspace bar, social media, and print stationery.</p>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:24px;">
+      <div class="card">
+        <div class="card-tag">Browser Tabs &amp; Application Icons</div>
+        <div style="display:flex;flex-direction:column;gap:14px;margin-top:14px;">
+          <div class="browser-mock">
+            <div class="browser-chrome light">
+              <div class="dots"><span></span><span></span><span></span></div>
+              <div class="tab light">
+                <img src="./assets/favicon.svg" width="16" height="16" alt="Atelier Wall favicon"/>
+                <span>Atelier · Wall — Studio Workspace</span>
+              </div>
+            </div>
+          </div>
+          <div class="browser-mock">
+            <div class="browser-chrome dark">
+              <div class="dots"><span></span><span></span><span></span></div>
+              <div class="tab dark">
+                <img src="./assets/favicon.svg" width="16" height="16" alt="Atelier Wall favicon"/>
+                <span>Atelier · Wall — Studio Workspace</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:28px;margin-top:26px;">
+          <div style="text-align:center;">
+            <img src="./assets/icon-192.png" width="84" height="84" alt="Desktop App Icon"/>
+            <div style="font-family:var(--font-mono);font-size:10px;color:var(--ink-muted);margin-top:6px;">Desktop Icon</div>
+          </div>
+          <div style="text-align:center;">
+            <img src="./assets/apple-touch-icon.png" width="76" height="76" style="border-radius:16px;" alt="iOS Home Screen Icon"/>
+            <div style="font-family:var(--font-mono);font-size:10px;color:var(--ink-muted);margin-top:6px;">iOS Touch Icon</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:0;overflow:hidden;">
+        <div style="padding:18px 22px;border-bottom:1px solid var(--rule);">
+          <span class="card-tag" style="margin:0;">Product Interface Chrome</span>
+        </div>
+        <div class="product-mock">
+          <div class="ruler-corner"></div>
+          <div class="ruler-top"><span>0</span><span>100</span><span>200</span><span>300</span><span>400</span></div>
+          <div class="ruler-left"></div>
+          <div class="app-nav">
+            <svg width="16" height="16" viewBox="0 0 120 120"><path d="M14.26 105.81 L52.00 14.20 H105.74 V105.81 H85.89 V31.91 H65.09 L34.65 105.81 Z" fill="#F4F1EA"/><path d="M65.53 60.73 H85.89 V77.77 H58.51 Z" fill="#3B82F6"/></svg>
+            <svg height="9.5" viewBox="0 0 334.3 64" style="color:#F4F1EA;"><path d="M0.00 64 L21.00 0 H33.00 L54.00 64 H44.74 L39.36 47.6 H14.64 L9.26 64 Z M17.14 40 H36.86 L27.84 12.5 H26.16 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M57.80 0 H103.80 V8.20 H85.40 V64 H76.20 V8.20 H57.80 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M112.30 0 H152.30 V8.20 H121.50 V27.6 H146.80 V35.20 H121.50 V55.80 H152.30 V64 H112.30 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M164.80 0 H174.00 V55.80 H202.30 V64 H164.80 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M212.80 0 H222.00 V64 H212.80 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M235.50 0 H275.50 V8.20 H244.70 V27.6 H270.00 V35.20 H244.70 V55.80 H275.50 V64 H235.50 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M288.50 0 H313.00 C325.00 0 332.50 7.2 332.50 18.25 C332.50 27.9 326.10 34.8 316.50 36.1 L334.30 64 H323.50 L306.10 36.6 H297.70 V64 H288.50 Z M297.70 8.20 V28.4 H312.30 C319.10 28.4 323.10 24.4 323.10 18.25 C323.10 12.1 319.10 8.20 312.30 8.20 Z" fill="currentColor" fill-rule="evenodd" /></svg>
+            <span style="width:1px;height:11px;background:rgba(244,241,234,0.2);"></span>
+            <span style="font-family:var(--font-mono);font-size:9.5px;letter-spacing:0.12em;color:#60A5FA;font-weight:600;">WALL</span>
+            <span style="width:1px;height:11px;background:rgba(244,241,234,0.12);"></span>
+            <span style="font-size:11px;color:#A1A1AA;">Studio Board</span>
+          </div>
+          <div class="canvas-card">
+            <div style="font-family:var(--font-mono);font-size:9px;color:#60A5FA;letter-spacing:0.08em;margin-bottom:6px;">NOTE · ARCHIVAL</div>
+            <div style="font-size:13.5px;font-weight:600;">Visual Hierarchy &amp; Balance</div>
+            <div style="font-size:12px;color:#A1A1AA;margin-top:6px;line-height:1.45;">Every border, coordinate tick, and registration mark serves orientation.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" style="padding:20px;">
+        <div class="card-tag">Social &amp; OpenGraph Banner (1200 × 630)</div>
+        <img src="./assets/atelier-social-banner.png" alt="Social OpenGraph Banner" style="width:100%;height:auto;border:1px solid var(--rule);margin-top:8px;"/>
+      </div>
+
+      <div class="notebook-stage">
+        <div class="linen-book">
+          <svg width="56" height="56" viewBox="0 0 120 120"><path d="M14.26 105.81 L52.00 14.20 H105.74 V105.81 H85.89 V31.91 H65.09 L34.65 105.81 Z" fill="#B58942"/><path d="M65.53 60.73 H85.89 V77.77 H58.51 Z" fill="#B58942"/></svg>
+          <div class="foil-band"><span>ATELIER</span><span>NO. 01</span></div>
+        </div>
+        <div class="cotton-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <svg width="26" height="26" viewBox="0 0 120 120"><path d="M14.00 106.00 L52.00 14.00 H106.00 V106.00 H85.50 V32.20 H65.58 L35.10 106.00 Z" fill="#0B0C0F"/><path d="M65.58 60.50 H85.50 V78.00 H58.35 Z" fill="#2563EB"/></svg>
+            <span style="font-family:var(--font-mono);font-size:9px;color:#6C727E;">350 GSM COTTON</span>
+          </div>
+          <div>
+            <svg height="13" viewBox="0 0 334.3 64" style="color:#0B0C0F;"><path d="M0.00 64 L21.00 0 H33.00 L54.00 64 H44.74 L39.36 47.6 H14.64 L9.26 64 Z M17.14 40 H36.86 L27.84 12.5 H26.16 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M57.80 0 H103.80 V8.20 H85.40 V64 H76.20 V8.20 H57.80 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M112.30 0 H152.30 V8.20 H121.50 V27.6 H146.80 V35.20 H121.50 V55.80 H152.30 V64 H112.30 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M164.80 0 H174.00 V55.80 H202.30 V64 H164.80 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M212.80 0 H222.00 V64 H212.80 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M235.50 0 H275.50 V8.20 H244.70 V27.6 H270.00 V35.20 H244.70 V55.80 H275.50 V64 H235.50 Z" fill="currentColor" fill-rule="evenodd" />
+    <path d="M288.50 0 H313.00 C325.00 0 332.50 7.2 332.50 18.25 C332.50 27.9 326.10 34.8 316.50 36.1 L334.30 64 H323.50 L306.10 36.6 H297.70 V64 H288.50 Z M297.70 8.20 V28.4 H312.30 C319.10 28.4 323.10 24.4 323.10 18.25 C323.10 12.1 319.10 8.20 312.30 8.20 Z" fill="currentColor" fill-rule="evenodd" /></svg>
+            <div style="font-family:var(--font-mono);font-size:9px;color:#5B616E;margin-top:5px;">SPATIAL DRAFTING STUDIO</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>ATELIER · WALL — VISUAL IDENTITY GUIDELINES</span>
+    <span>EDITION 1.0</span>
+  </footer>
+
+</main>
+
+<script>
+  const SURFACES = {
+    obsidian: { bg: '#0B0C0F', ink: '#F4F1EA', accent: '#3B82F6', dark: true },
+    ivory:    { bg: '#F4F1EA', ink: '#0B0C0F', accent: '#2563EB', dark: false },
+    olfa:     { bg: '#0E1D15', ink: '#F4F1EA', accent: '#3B82F6', dark: true },
+    blueprint:{ bg: '#0B2847', ink: '#FFFFFF', accent: '#60A5FA', dark: true }
+  };
+  const PATHS = {
+    light: { frame: `M14.00 106.00 L52.00 14.00 H106.00 V106.00 H85.50 V32.20 H65.58 L35.10 106.00 Z`, beam: `M65.58 60.50 H85.50 V78.00 H58.35 Z` },
+    dark:  { frame: `M14.26 105.81 L52.00 14.20 H105.74 V105.81 H85.89 V31.91 H65.09 L34.65 105.81 Z`, beam: `M65.53 60.73 H85.89 V77.77 H58.51 Z` }
+  };
+
+  function setSurface(key, btn) {
+    const s = SURFACES[key];
+    const p = s.dark ? PATHS.dark : PATHS.light;
+    const stage = document.getElementById('heroStage');
+    stage.style.backgroundColor = s.bg;
+    stage.style.color = s.ink;
+    document.getElementById('heroFrame').setAttribute('d', p.frame);
+    document.getElementById('heroFrame').setAttribute('fill', s.ink);
+    document.getElementById('heroBeam').setAttribute('d', p.beam);
+    document.getElementById('heroBeam').setAttribute('fill', s.accent);
+    document.getElementById('heroMarkFrame').setAttribute('d', p.frame);
+    document.getElementById('heroMarkFrame').setAttribute('fill', s.ink);
+    document.getElementById('heroMarkBeam').setAttribute('d', p.beam);
+    document.getElementById('heroMarkBeam').setAttribute('fill', s.accent);
+    document.getElementById('heroWm').style.color = s.ink;
+    document.getElementById('heroDiv').setAttribute('fill', s.ink);
+    document.getElementById('heroDiv').setAttribute('fill-opacity', '0.24');
+    document.getElementById('heroWall').style.color = s.accent;
+    document.querySelectorAll('.surf-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>

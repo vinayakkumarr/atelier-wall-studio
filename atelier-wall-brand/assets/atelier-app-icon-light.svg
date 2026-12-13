@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none">
+  <title>Atelier Wall — App Icon (Archival Paper)</title>
+  <rect x="32" y="32" width="960" height="960" rx="216" fill="#F4F1EA" />
+  <rect x="36" y="36" width="952" height="952" rx="212" stroke="#0B0C0F" stroke-opacity="0.12" stroke-width="6" />
+  <path d="M132 152 V132 H152 M892 152 V132 H872 M132 872 V892 H152 M892 872 V892 H872" stroke="#0B0C0F" stroke-opacity="0.16" stroke-width="4" stroke-linecap="square" />
+  <g transform="translate(208, 212) scale(5.0)">
+    <path d="M14.00 106.00 L52.00 14.00 H106.00 V106.00 H85.50 V32.20 H65.58 L35.10 106.00 Z" fill="#0B0C0F" />
+    <path d="M65.58 60.50 H85.50 V78.00 H58.35 Z" fill="#2563EB" />
+  </g>
+</svg>

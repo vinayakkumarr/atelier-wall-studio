@@ -1,0 +1,71 @@
+{
+  "brand": "Atelier \u00b7 Wall",
+  "positioning": "Tactile Digital Drafting Studio for Architects, Designers, Writers & Independent Thinkers",
+  "concept": "The Drafting A Monolith \u2014 Asymmetric Gestalt fusion of an inclined drafting slope, flat architectural lintel, 90-degree plumb wall, and cantilevered Cobalt datum beam.",
+  "colors": {
+    "primary": {
+      "carbonObsidian": {
+        "hex": "#0B0C0F",
+        "role": "Primary dark canvas & light-surface ink"
+      },
+      "archivalChalk": {
+        "hex": "#F4F1EA",
+        "role": "Warm paper ground & dark-surface ink"
+      },
+      "atelierCobaltLight": {
+        "hex": "#2563EB",
+        "role": "Primary signature accent on light surfaces"
+      },
+      "atelierCobaltDark": {
+        "hex": "#3B82F6",
+        "role": "Primary signature accent on dark surfaces"
+      }
+    },
+    "materials": {
+      "studioGraphite": {
+        "hex": "#141519",
+        "role": "Elevated drafting chrome & title blocks"
+      },
+      "blueprintCyanotype": {
+        "hex": "#0B2847",
+        "role": "Architectural blueprint surface"
+      },
+      "olfaGreen": {
+        "hex": "#0E1D15",
+        "role": "Classic cutting mat surface"
+      },
+      "milledBrass": {
+        "hex": "#B58942",
+        "role": "Specimen & metallic datum highlight"
+      },
+      "terracottaOxide": {
+        "hex": "#C4573B",
+        "role": "Warm clay editorial accent"
+      }
+    }
+  },
+  "typography": {
+    "displayWordmark": "Custom geometric-grotesque ATELIER vector paths (optical horizontal thinning & manual pair kerning)",
+    "uiSans": "Inter",
+    "technicalMono": "JetBrains Mono"
+  },
+  "geometry": {
+    "viewBox": "0 0 120 120",
+    "glyphBounds": {
+      "x": [
+        14,
+        106
+      ],
+      "y": [
+        14,
+        106
+      ]
+    },
+    "clearSpace": "0.5x emblem height minimum on all four sides",
+    "minimumSize": {
+      "emblemPx": 16,
+      "lockupWidthPx": 112
+    },
+    "darkOpticalCorrection": "Paul Rand irradiation compensation (-0.65u stroke weight, +0.9u negative channel on dark surfaces)"
+  }
+}

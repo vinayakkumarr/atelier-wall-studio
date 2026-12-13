@@ -1,0 +1,31 @@
+/* ==========================================================================
+   ATELIER · WALL — Brand Identity Design Tokens
+   ========================================================================== */
+:root {
+  /* Core Structural Neutrals */
+  --atelier-obsidian: #0B0C0F;
+  --atelier-graphite: #141519;
+  --atelier-chalk: #F4F1EA;
+  --atelier-paper: #FFFFFF;
+  --atelier-slate-rule: #5B616E;
+  --atelier-vellum-border: #DCD7CC;
+
+  /* Signature Brand Accents */
+  --atelier-cobalt-light: #2563EB;
+  --atelier-cobalt-dark: #3B82F6;
+  --atelier-blueprint: #0B2847;
+
+  /* Studio Material Surfaces */
+  --atelier-olfa-green: #0E1D15;
+  --atelier-milled-brass: #B58942;
+  --atelier-terracotta: #C4573B;
+
+  /* Typography System */
+  --atelier-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --atelier-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Structural Geometry */
+  --atelier-clearspace-ratio: 0.5; /* 0.5x mark height minimum margin on all sides */
+  --atelier-min-mark-px: 16;
+  --atelier-min-lockup-px: 112;
+}

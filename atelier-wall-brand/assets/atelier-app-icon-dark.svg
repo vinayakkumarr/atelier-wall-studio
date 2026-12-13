@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none">
+  <title>Atelier Wall — App Icon (Dark Studio)</title>
+  <rect x="32" y="32" width="960" height="960" rx="216" fill="#0E1014" />
+  <rect x="36" y="36" width="952" height="952" rx="212" stroke="#F4F1EA" stroke-opacity="0.12" stroke-width="6" />
+  <!-- Subtle architectural registration micro-ticks at safe margin corners -->
+  <path d="M132 152 V132 H152 M892 152 V132 H872 M132 872 V892 H152 M892 872 V892 H872" stroke="#F4F1EA" stroke-opacity="0.14" stroke-width="4" stroke-linecap="square" />
+  <g transform="translate(208, 212) scale(5.0)">
+    <path d="M14.26 105.81 L52.00 14.20 H105.74 V105.81 H85.89 V31.91 H65.09 L34.65 105.81 Z" fill="#F4F1EA" />
+    <path d="M65.53 60.73 H85.89 V77.77 H58.51 Z" fill="#3B82F6" />
+  </g>
+</svg>
