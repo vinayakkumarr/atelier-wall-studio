@@ -1,0 +1,51 @@
+# Dependencies & staged web bundle
+node_modules
+dist
+release
+*.tsbuildinfo
+
+# Logs & local environment
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+.env
+.env.*
+!.env.example
+*.local
+
+# Signing keys & certificates
+*.pem
+*.key
+*.keystore
+*.jks
+
+# Generated desktop/Android icon intermediates
+build/icon.ico
+build/icon.png
+build/icon-1024.png
+build/android-icons
+build/android-splash
+
+# Android local & generated directories
+android/.gradle
+android/local.properties
+android/app/build
+android/build
+android/capacitor-cordova-android-plugins
+
+# Editor & OS metadata
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

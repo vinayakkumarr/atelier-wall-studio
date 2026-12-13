@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Atelier Wall</string>
+    <string name="title_activity_main">Atelier Wall</string>
+    <string name="package_name">com.atelierwall.studio</string>
+    <string name="custom_url_scheme">com.atelierwall.studio</string>
+</resources>

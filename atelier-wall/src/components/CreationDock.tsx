@@ -93,7 +93,7 @@ export const CreationDock: React.FC<CreationDockProps> = ({
     <div
       aria-label="Creation Dock"
       style={glassStyle}
-      className="fixed bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 z-40 pointer-events-auto ui-chrome ui-glass-radius flex items-center gap-1 p-1 border select-none font-mono max-w-[calc(100vw-1rem)] overflow-x-auto sm:overflow-visible scrollbar-none toast-animate transition-all duration-200"
+      className="dock-safe-bottom fixed bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 z-40 pointer-events-auto ui-chrome ui-glass-radius flex items-center gap-1 p-1 border select-none font-mono max-w-[calc(100vw-1rem)] overflow-x-auto sm:overflow-visible scrollbar-none toast-animate transition-all duration-200"
     >
       {/* Primary Card Creation Tools */}
       <div className="flex items-center gap-0.5 flex-shrink-0">

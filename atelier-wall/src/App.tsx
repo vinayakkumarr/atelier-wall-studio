@@ -60,8 +60,11 @@ import {
   sampleImageSurface,
   type ImageSurfaceSample,
 } from './utils/adaptiveTheme';
+import { Capacitor } from '@capacitor/core';
+import { App as CapacitorApp } from '@capacitor/app';
 import { resolveInkHexForCardColor } from './constants/theme';
 import { exportCanvasToPng, exportCanvasToSvg } from './utils/exportBlueprint';
+import { formatSavedToastLabel, saveExportFile } from './utils/nativeExport';
 import { formatShortcut } from './utils/shortcuts';
 import { usePresence, getMotionDuration } from './hooks/usePresence';
 import { useCanvasHistory } from './hooks/useCanvasHistory';
@@ -320,6 +323,20 @@ function IdeaWallCanvas() {
     window.addEventListener('show-canvas-toast', handleToastEvent);
     return () => window.removeEventListener('show-canvas-toast', handleToastEvent);
   }, [addToast]);
+
+  const handleAndroidBackRef = useRef<() => boolean>(() => false);
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+    const listenerPromise = CapacitorApp.addListener('backButton', () => {
+      const handled = handleAndroidBackRef.current();
+      if (!handled) {
+        void CapacitorApp.minimizeApp();
+      }
+    });
+    return () => {
+      void listenerPromise.then((handle) => handle.remove());
+    };
+  }, []);
 
   // Initial load
   useEffect(() => {
@@ -1179,14 +1196,22 @@ function IdeaWallCanvas() {
     try {
       await flushPersistNow();
       const json = await exportBackup(boardName, backgroundState);
-      const blob = new Blob([json], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `${boardName.toLowerCase().replace(/\s+/g, '-')}-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      addToast('success', 'Backup exported');
+      const cleanName =
+        boardName
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/(^-|-$)/g, '') || 'studio-board';
+      const result = await saveExportFile({
+        filename: `${cleanName}-${new Date().toISOString().slice(0, 10)}.json`,
+        mimeType: 'application/json;charset=utf-8',
+        textContent: json,
+        dialogTitle: 'Export Wall Backup (JSON)',
+        filters: [{ name: 'Atelier Wall Backup (JSON)', extensions: ['json'] }],
+      });
+      if (result.cancelled) return;
+      if (result.saved) {
+        addToast('success', formatSavedToastLabel(result, 'Backup exported'));
+      }
     } catch {
       addToast('error', 'Failed to export JSON backup');
     }
@@ -1194,25 +1219,8 @@ function IdeaWallCanvas() {
 
   // Export Studio Blueprint (SVG)
   const handleExportSvg = async () => {
-    const exported = await exportCanvasToSvg(
-      nodes,
-      edges,
-      boardName,
-      activePreset,
-      strokes,
-      drawingPrefs.strokesBehindCards
-    );
-    if (exported) {
-      addToast('success', 'Studio Blueprint (SVG) exported');
-    } else {
-      addToast('warning', 'Add at least one card or drawing before exporting a blueprint.');
-    }
-  };
-
-  // Export High-DPI Image (PNG)
-  const handleExportPng = async () => {
     try {
-      const exported = await exportCanvasToPng(
+      const result = await exportCanvasToSvg(
         nodes,
         edges,
         boardName,
@@ -1220,10 +1228,37 @@ function IdeaWallCanvas() {
         strokes,
         drawingPrefs.strokesBehindCards
       );
-      if (exported) {
-        addToast('success', 'High-DPI Image (PNG) exported');
-      } else {
+      if (!result) {
+        addToast('warning', 'Add at least one card or drawing before exporting a blueprint.');
+        return;
+      }
+      if (result.cancelled) return;
+      if (result.saved) {
+        addToast('success', formatSavedToastLabel(result, 'Studio Blueprint (SVG) exported'));
+      }
+    } catch {
+      addToast('error', 'Failed to export SVG blueprint');
+    }
+  };
+
+  // Export High-DPI Image (PNG)
+  const handleExportPng = async () => {
+    try {
+      const result = await exportCanvasToPng(
+        nodes,
+        edges,
+        boardName,
+        activePreset,
+        strokes,
+        drawingPrefs.strokesBehindCards
+      );
+      if (!result) {
         addToast('warning', 'Add at least one card or drawing before exporting an image.');
+        return;
+      }
+      if (result.cancelled) return;
+      if (result.saved) {
+        addToast('success', formatSavedToastLabel(result, 'High-DPI Image (PNG) exported'));
       }
     } catch {
       addToast('error', 'Failed to export PNG image');
@@ -1854,6 +1889,71 @@ function IdeaWallCanvas() {
     setFavoritePens((prev) => (prev.length > 1 ? prev.filter((f) => f.id !== id) : prev));
   }, []);
 
+  const dismissTopOverlay = useCallback(
+    (clearRootSelection = false): boolean => {
+      if (contextMenu) {
+        setContextMenu(null);
+        return true;
+      }
+      if (isHelpOpen) {
+        setIsHelpOpen(false);
+        return true;
+      }
+      if (isAppearanceOpen) {
+        setIsAppearanceOpen(false);
+        return true;
+      }
+      if (isBgPickerOpen) {
+        setIsBgPickerOpen(false);
+        return true;
+      }
+      if (isWallManagerOpen) {
+        setIsWallManagerOpen(false);
+        return true;
+      }
+      if (isSearchOpen) {
+        setIsSearchOpen(false);
+        return true;
+      }
+      if (isHandwritingToolActive) {
+        setIsHandwritingToolActive(false);
+        return true;
+      }
+      if (isDrawMode) {
+        if (selectedStrokeIds.size > 0) {
+          setSelectedStrokeIds(new Set());
+        } else {
+          handleToggleDrawMode();
+        }
+        return true;
+      }
+      if (clearRootSelection) {
+        if (toasts.length > 0) clearAllToasts();
+        handleDeselectAll();
+      }
+      return false;
+    },
+    [
+      contextMenu,
+      isHelpOpen,
+      isAppearanceOpen,
+      isBgPickerOpen,
+      isWallManagerOpen,
+      isSearchOpen,
+      isHandwritingToolActive,
+      isDrawMode,
+      selectedStrokeIds.size,
+      handleToggleDrawMode,
+      toasts.length,
+      clearAllToasts,
+      handleDeselectAll,
+    ]
+  );
+
+  useLayoutEffect(() => {
+    handleAndroidBackRef.current = () => dismissTopOverlay(false);
+  });
+
   // Global Keyboard Shortcuts
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -1915,44 +2015,7 @@ function IdeaWallCanvas() {
       // 3. Non-modifier canvas and tool shortcuts (only active when not typing inside an input/textarea)
       if (!isInput) {
         if (e.key === 'Escape') {
-          if (contextMenu) {
-            setContextMenu(null);
-            return;
-          }
-          if (isHelpOpen) {
-            setIsHelpOpen(false);
-            return;
-          }
-          if (isAppearanceOpen) {
-            setIsAppearanceOpen(false);
-            return;
-          }
-          if (isBgPickerOpen) {
-            setIsBgPickerOpen(false);
-            return;
-          }
-          if (isWallManagerOpen) {
-            setIsWallManagerOpen(false);
-            return;
-          }
-          if (isSearchOpen) {
-            setIsSearchOpen(false);
-            return;
-          }
-          if (isHandwritingToolActive) {
-            setIsHandwritingToolActive(false);
-            return;
-          }
-          if (isDrawMode) {
-            if (selectedStrokeIds.size > 0) {
-              setSelectedStrokeIds(new Set());
-            } else {
-              handleToggleDrawMode();
-            }
-            return;
-          }
-          if (toasts.length > 0) clearAllToasts();
-          handleDeselectAll();
+          dismissTopOverlay(true);
         } else if ((e.key === 'Backspace' || e.key === 'Delete') && isDrawMode && selectedStrokeIds.size > 0) {
           e.preventDefault();
           handleDeleteSelectedStrokes();
@@ -2061,15 +2124,7 @@ function IdeaWallCanvas() {
     handleSendToBack,
     handleBringForward,
     handleSendBackward,
-    clearAllToasts,
-    handleDeselectAll,
-    toasts.length,
-    contextMenu,
-    isHelpOpen,
-    isBgPickerOpen,
-    isAppearanceOpen,
-    isWallManagerOpen,
-    isSearchOpen,
+    dismissTopOverlay,
   ]);
 
   // Unique tags

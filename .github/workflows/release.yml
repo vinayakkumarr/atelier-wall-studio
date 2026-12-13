@@ -1,0 +1,154 @@
+name: Build & Release Installers
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Optional release tag (e.g. v1.0.0). Leave empty to build workflow artifacts only.'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    name: Typecheck, Lint & Web Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: atelier-wall
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: atelier-wall/package-lock.json
+
+      - name: Install web dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build web bundle
+        run: npm run build
+
+  build-windows:
+    name: Windows Installer & Portable (.exe)
+    needs: verify
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            atelier-wall/package-lock.json
+            atelier-wall-apps/package-lock.json
+
+      - name: Install web dependencies
+        working-directory: atelier-wall
+        run: npm ci
+
+      - name: Install native wrapper dependencies
+        working-directory: atelier-wall-apps
+        run: npm ci
+
+      - name: Build Windows Electron installers
+        working-directory: atelier-wall-apps
+        run: npm run electron:build
+
+      - name: Upload Windows installer artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: atelier-wall-windows
+          path: atelier-wall-apps/release/*.exe
+          if-no-files-found: error
+
+  build-android:
+    name: Android APK
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            atelier-wall/package-lock.json
+            atelier-wall-apps/package-lock.json
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Accept Android SDK licenses & install Platform 37
+        shell: bash
+        run: |
+          SDKMANAGER="$(command -v sdkmanager || find "${ANDROID_HOME}/cmdline-tools" -name sdkmanager -type f 2>/dev/null | head -n 1)"
+          if [ -n "$SDKMANAGER" ]; then
+            yes 2>/dev/null | "$SDKMANAGER" --licenses || true
+            "$SDKMANAGER" "platform-tools" "platforms;android-37" || true
+          fi
+
+      - name: Install web dependencies
+        working-directory: atelier-wall
+        run: npm ci
+
+      - name: Install native wrapper dependencies
+        working-directory: atelier-wall-apps
+        run: npm ci
+
+      - name: Sync Capacitor assets & build APK
+        working-directory: atelier-wall-apps
+        run: npm run android:apk
+
+      - name: Upload Android APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: atelier-wall-android
+          path: atelier-wall-apps/release/*.apk
+          if-no-files-found: error
+
+  publish-release:
+    name: Publish GitHub Release
+    needs: [build-windows, build-android]
+    if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release_tag != '')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download built installers
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Attach installers to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || inputs.release_tag }}
+          generate_release_notes: true
+          files: release-assets/*

@@ -11,6 +11,7 @@ import { bringToFront, sendToBack, resolveCardOverlaps } from '../../utils/cardA
 import { useIsNodeOverlapping, useIsSingleSelected } from '../../context/OverlapContext';
 import { usePresence } from '../../hooks/usePresence';
 import { useGlassSurface } from '../../context/LiquidGlassContext';
+import { formatSavedToastLabel, saveImageAsset } from '../../utils/nativeExport';
 
 const PRESET_WIDTHS: Record<CardSizePreset, number> = {
   S: 260,
@@ -168,12 +169,31 @@ export const ImageNode: React.FC<NodeProps> = ({ id, data, selected }) => {
 
   const safeImageData = isSafeImageUri(nodeData.imageData) ? nodeData.imageData : '';
 
-  const handleDownload = () => {
+  const handleDownload = async () => {
     if (!safeImageData) return;
-    const a = document.createElement('a');
-    a.href = safeImageData;
-    a.download = `${nodeData.title || 'specimen'}.png`;
-    a.click();
+    try {
+      const result = await saveImageAsset(safeImageData, nodeData.title || 'specimen');
+      if (result.cancelled) return;
+      if (result.saved) {
+        window.dispatchEvent(
+          new CustomEvent('show-canvas-toast', {
+            detail: {
+              type: 'success',
+              message: formatSavedToastLabel(result, 'Image exported'),
+            },
+          })
+        );
+      }
+    } catch {
+      window.dispatchEvent(
+        new CustomEvent('show-canvas-toast', {
+          detail: {
+            type: 'error',
+            message: 'Failed to export specimen image',
+          },
+        })
+      );
+    }
   };
 
   const handleDelete = useCallback(() => {

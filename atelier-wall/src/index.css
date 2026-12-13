@@ -687,3 +687,12 @@
 [data-theme-snap="true"] * {
   transition-duration: 0ms !important;
 }
+
+/* Native Android / Notch safe-area offsets */
+.navbar-safe-top {
+  margin-top: env(safe-area-inset-top, 0px);
+}
+
+.dock-safe-bottom {
+  margin-bottom: env(safe-area-inset-bottom, 0px);
+}

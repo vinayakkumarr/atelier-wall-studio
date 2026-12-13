@@ -14,8 +14,39 @@ import {
 } from '../constants/brandGeometry';
 import { HANDWRITING_FONTS } from '../constants/handwriting';
 import { getStrokeBounds, getStrokeSvgAppearance } from './drawingEngine';
+import { saveExportFile, type NativeSaveResult } from './nativeExport';
 
 let cachedFontCssPromise: Promise<string> | null = null;
+
+async function readFontBuffer(assetUrl: string): Promise<ArrayBuffer | null> {
+  try {
+    const resp = await fetch(assetUrl);
+    if (resp.ok) {
+      return await resp.arrayBuffer();
+    }
+  } catch {
+    // Electron file:// origins may reject fetch() for local font assets.
+  }
+
+  return await new Promise<ArrayBuffer | null>((resolve) => {
+    try {
+      const xhr = new XMLHttpRequest();
+      xhr.open('GET', assetUrl, true);
+      xhr.responseType = 'arraybuffer';
+      xhr.onload = () => {
+        if ((xhr.status === 200 || xhr.status === 0) && xhr.response instanceof ArrayBuffer) {
+          resolve(xhr.response);
+        } else {
+          resolve(null);
+        }
+      };
+      xhr.onerror = () => resolve(null);
+      xhr.send();
+    } catch {
+      resolve(null);
+    }
+  });
+}
 
 function arrayBufferToBase64(buffer: ArrayBuffer): string {
   const bytes = new Uint8Array(buffer);
@@ -61,9 +92,8 @@ async function getEmbeddedFontCss(): Promise<string> {
         seenUrls.add(assetUrl);
 
         try {
-          const resp = await fetch(assetUrl);
-          if (!resp.ok) continue;
-          const buf = await resp.arrayBuffer();
+          const buf = await readFontBuffer(assetUrl);
+          if (!buf) continue;
           const mime = assetUrl.endsWith('.woff') ? 'font/woff' : 'font/woff2';
           const b64 = arrayBufferToBase64(buf);
           const inlined = rawText.replace(
@@ -580,19 +610,6 @@ ${arrowDefs}
   return { svg, width: totalWidth, height: totalHeight };
 }
 
-function triggerDownload(blob: Blob, filename: string) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  a.rel = 'noopener';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  // Delay revocation so Safari/WebKit and Firefox finish reading the async blob download
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
 export async function exportCanvasToSvg(
   nodes: CustomNode[],
   edges: CustomEdge[],
@@ -600,22 +617,28 @@ export async function exportCanvasToSvg(
   preset: BackgroundPreset | null,
   strokes: DrawingStroke[] = [],
   strokesBehindCards = false
-): Promise<boolean> {
-  if (nodes.length === 0 && strokes.length === 0) return false;
+): Promise<NativeSaveResult | null> {
+  if (nodes.length === 0 && strokes.length === 0) return null;
   const embeddedFontCss = await getEmbeddedFontCss();
   const doc = buildBoardSvgDocument(nodes, edges, boardName, preset, strokes, {
     strokesBehindCards,
     embeddedFontCss,
   });
-  if (!doc) return false;
+  if (!doc) return null;
 
   const cleanName =
     boardName
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/(^-|-$)/g, '') || 'studio-board';
-  triggerDownload(new Blob([doc.svg], { type: 'image/svg+xml;charset=utf-8' }), `${cleanName}-blueprint.svg`);
-  return true;
+
+  return saveExportFile({
+    filename: `${cleanName}-blueprint.svg`,
+    mimeType: 'image/svg+xml;charset=utf-8',
+    textContent: doc.svg,
+    dialogTitle: 'Export Studio Blueprint (SVG)',
+    filters: [{ name: 'SVG Blueprint', extensions: ['svg'] }],
+  });
 }
 
 export async function exportCanvasToPng(
@@ -625,14 +648,14 @@ export async function exportCanvasToPng(
   preset: BackgroundPreset | null,
   strokes: DrawingStroke[] = [],
   strokesBehindCards = false
-): Promise<boolean> {
-  if (nodes.length === 0 && strokes.length === 0) return false;
+): Promise<NativeSaveResult | null> {
+  if (nodes.length === 0 && strokes.length === 0) return null;
   const embeddedFontCss = await getEmbeddedFontCss();
   const doc = buildBoardSvgDocument(nodes, edges, boardName, preset, strokes, {
     strokesBehindCards,
     embeddedFontCss,
   });
-  if (!doc) return false;
+  if (!doc) return null;
 
   const maxDim = 4096;
   const scale = Math.max(0.5, Math.min(2, maxDim / doc.width, maxDim / doc.height));
@@ -654,7 +677,7 @@ export async function exportCanvasToPng(
     canvas.width = targetW;
     canvas.height = targetH;
     const ctx = canvas.getContext('2d');
-    if (!ctx) return false;
+    if (!ctx) return null;
 
     ctx.scale(scale, scale);
     ctx.drawImage(img, 0, 0, doc.width, doc.height);
@@ -662,15 +685,21 @@ export async function exportCanvasToPng(
     const pngBlob = await new Promise<Blob | null>((resolve) =>
       canvas.toBlob((blob) => resolve(blob), 'image/png')
     );
-    if (!pngBlob) return false;
+    if (!pngBlob) return null;
 
     const cleanName =
       boardName
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/(^-|-$)/g, '') || 'studio-board';
-    triggerDownload(pngBlob, `${cleanName}-board.png`);
-    return true;
+
+    return saveExportFile({
+      filename: `${cleanName}-board.png`,
+      mimeType: 'image/png',
+      blob: pngBlob,
+      dialogTitle: 'Export High-DPI Board Image (PNG)',
+      filters: [{ name: 'PNG Image', extensions: ['png'] }],
+    });
   } finally {
     URL.revokeObjectURL(svgUrl);
   }

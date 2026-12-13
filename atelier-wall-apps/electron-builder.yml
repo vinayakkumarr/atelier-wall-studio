@@ -1,0 +1,32 @@
+appId: com.atelierwall.studio
+productName: Atelier Wall
+copyright: Copyright © 2026 Atelier Wall
+directories:
+  buildResources: build
+  output: release
+files:
+  - dist/**/*
+  - electron/**/*
+  - build/icon.ico
+  - build/icon.png
+  - package.json
+asar: true
+win:
+  icon: build/icon.ico
+  executableName: Atelier Wall
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Atelier Wall
+  artifactName: Atelier-Wall-Setup-${version}.${ext}
+portable:
+  artifactName: Atelier-Wall-Portable-${version}.${ext}

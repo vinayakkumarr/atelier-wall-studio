@@ -139,7 +139,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header
-      className={`absolute ${
+      className={`navbar-safe-top absolute ${
         showRulers
           ? 'top-[24px] left-[22px] right-2 sm:top-[26px] sm:left-[26px] sm:right-[26px]'
           : 'top-2.5 left-2.5 right-2.5 sm:top-3.5 sm:left-3.5 sm:right-3.5'

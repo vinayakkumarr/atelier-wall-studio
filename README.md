@@ -8,13 +8,23 @@
 
 # Atelier · Wall
 
-Local-first infinite spatial canvas workspace for visual notes, task lists, design specimens, freehand sketching, and keyboard handwritten text. Everything persists locally in browser IndexedDB (`dexie`) with bundled fonts and zero backend requirements.
+Local-first infinite spatial canvas workspace for visual notes, task lists, design specimens, freehand sketching, and keyboard handwritten text. Everything persists locally in IndexedDB (`dexie`) with bundled fonts and zero backend requirements.
+
+## Download Standalone Apps (No Code Required)
+
+Want just the finished app without cloning or building from source? Download the compiled installers directly from [**GitHub Releases**](https://github.com/vinayakkumarr/atelier-wall-studio/releases/latest):
+
+- **Windows (x64):** `Atelier-Wall-Setup-<version>.exe` (installer) or `Atelier-Wall-Portable-<version>.exe` (standalone executable)
+- **Android:** `Atelier-Wall-<version>-debug.apk` (installable APK)
+
+Releases are automatically built and attached from source via [`.github/workflows/release.yml`](./.github/workflows/release.yml).
 
 ## Repository Contents
 
 | Directory | Description |
 | :--- | :--- |
-| [`./atelier-wall`](./atelier-wall) | React 19 + TypeScript + Vite web application ([App README](./atelier-wall/README.md)) |
+| [`./atelier-wall`](./atelier-wall) | React 19 + TypeScript + Vite web workspace ([Web README](./atelier-wall/README.md)) |
+| [`./atelier-wall-apps`](./atelier-wall-apps) | Windows (Electron) & Android (Capacitor) packaging wrappers ([Apps README](./atelier-wall-apps/README.md)) |
 | [`./atelier-wall-brand`](./atelier-wall-brand) | Brand identity pack (vector marks, app icons, social banner, and [Brand Guidelines](./atelier-wall-brand/index.html)) |
 
 ## Key Features
@@ -24,24 +34,23 @@ Local-first infinite spatial canvas workspace for visual notes, task lists, desi
 - **Freehand Vector Drawing:** Pen, Pencil, Marker, Highlighter, Precision/Stroke Eraser, and Lasso transform with stylus pressure/tilt, palm rejection, saved pen presets, and an HSV color wheel.
 - **Handwritten Text Tool:** Keyboard-typed text rendered directly on the canvas with five self-hosted handwriting font styles (`Neat`, `Casual`, `Cursive`, `Print`, `Elegant`), organic baseline variation, rotation, and alignment controls.
 - **Adaptive Surfaces & Liquid Glass:** Cutting-mat, blueprint, matrix, dot-grid, minimal paper, custom color, and custom image backgrounds with automatic UI contrast adaptation plus a monochrome Liquid Glass Appearance Studio (`Frosted`, `Clear`, `Smoked`, `Solid`).
-- **Portability:** Export boards as portable SVG blueprints (with embedded fonts), high-DPI PNG images, or v3 multi-wall JSON backups.
+- **Portability:** Export boards as portable SVG blueprints (with embedded fonts), high-DPI PNG images, individual specimen assets, or v3 multi-wall JSON backups—across Web, Windows Desktop (Electron), and Android (Capacitor).
 
 ## Quick Start
 
-Requires **Node.js `20+`** and **`npm`**. Zero `.env` files or API keys are needed.
+Requires **Node.js `20+`** and **`npm`** (plus **JDK `21+`** & **Android SDK Platform `37`** when building the Android `.apk` locally). Zero `.env` files or API keys are needed.
 
 ```bash
+# Web app
 cd atelier-wall
 npm install
 npm run dev
 ```
 
-Open `http://localhost:5173/` locally, or inspect available scripts:
+Additional commands:
 
-- `npm run lint` — run `oxlint` checks
-- `npx tsc --noEmit` — run TypeScript typechecking
-- `npm run build` — build production static bundle into `atelier-wall/dist/`
-- `npm run preview` — preview the production build locally
+- **Web (`./atelier-wall`):** `npm run lint`, `npx tsc --noEmit`, `npm run build`, `npm run preview`
+- **Desktop & Android (`./atelier-wall-apps`):** `npm install`, then `npm run electron:dev`, `npm run electron:build` (outputs `.exe` into `atelier-wall-apps/release/`), `npm run android:sync`, or `npm run android:apk` (outputs `.apk` into `atelier-wall-apps/release/`)
 
 ## License & Attribution
 
