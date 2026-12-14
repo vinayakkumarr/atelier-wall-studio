@@ -10,14 +10,10 @@
 
 Local-first infinite spatial canvas workspace for visual notes, task lists, design specimens, freehand sketching, and keyboard handwritten text. Everything persists locally in IndexedDB (`dexie`) with bundled fonts and zero backend requirements.
 
-## Download Standalone Apps (No Code Required)
+## Use Online or Download Apps (No Code Required)
 
-Want just the finished app without cloning or building from source? Download the compiled installers directly from [**GitHub Releases**](https://github.com/vinayakkumarr/atelier-wall-studio/releases/latest):
-
-- **Windows (x64):** `Atelier-Wall-Setup-<version>.exe` (installer) or `Atelier-Wall-Portable-<version>.exe` (standalone executable)
-- **Android:** `Atelier-Wall-<version>-debug.apk` (installable APK)
-
-Releases are automatically built and attached from source via [`.github/workflows/release.yml`](./.github/workflows/release.yml).
+- **Live Web App (GitHub Pages):** Open directly in your browser at **https://vinayakkumarr.github.io/atelier-wall-studio/** *(deployed via [`.github/workflows/pages.yml`](./.github/workflows/pages.yml))*
+- **Windows (x64) & Android Installers:** Download `Atelier-Wall-Setup-<version>.exe`, `Atelier-Wall-Portable-<version>.exe`, or `Atelier-Wall-<version>-debug.apk` directly from [**GitHub Releases**](https://github.com/vinayakkumarr/atelier-wall-studio/releases/latest) *(built via [`.github/workflows/release.yml`](./.github/workflows/release.yml))*
 
 ## Repository Contents
 
