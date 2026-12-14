@@ -16,7 +16,7 @@ atelier-wall-apps/
 
 ## Prerequisites
 
-- **Web & Windows Installers:** Node.js `20+`, `npm`, and installed dependencies in both `../atelier-wall` and this directory.
+- **Web & Windows Installers:** Node.js `24+`, `npm`, and installed dependencies in both `../atelier-wall` and this directory.
 - **Android `.apk` Builds:** Java JDK `21+` (`JAVA_HOME`) and Android Studio / Android SDK Platform `37` (`ANDROID_HOME`).
 
 ## Setup & Commands

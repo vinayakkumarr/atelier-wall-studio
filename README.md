@@ -38,7 +38,7 @@ Releases are automatically built and attached from source via [`.github/workflow
 
 ## Quick Start
 
-Requires **Node.js `20+`** and **`npm`** (plus **JDK `21+`** & **Android SDK Platform `37`** when building the Android `.apk` locally). Zero `.env` files or API keys are needed.
+Requires **Node.js `20+`** and **`npm`** for web builds, or **Node.js `24+`** + **JDK `21+`** & **Android SDK Platform `37`** when building desktop/Android packages locally. Zero `.env` files or API keys are needed.
 
 ```bash
 # Web app
